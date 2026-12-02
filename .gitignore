@@ -1,0 +1,31 @@
+# 内部资料：草稿、笔记、大纲、过程截图
+.learnings/
+.screenshots/
+debug.log
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# 发布产物：PDF 作为 Release 附件分发，不进源码仓库
+*.pdf
+release/
+dist/
+
+# 构建临时目录与备份
+bookbuild/
+*.tmp
+*.bak
+~$*

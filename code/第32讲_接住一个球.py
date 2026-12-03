@@ -9,7 +9,7 @@ screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("接住一个球")
 
 clock = pygame.time.Clock()
-font = pygame.font.SysFont("simhei", 36)
+font = pygame.font.SysFont("simhei,microsoftyahei,pingfangsc,arialunicode", 36)
 
 basket = pygame.Rect(340, 550, 120, 30)
 basket_speed = 7

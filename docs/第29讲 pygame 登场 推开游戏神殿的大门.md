@@ -6,7 +6,7 @@
 > 2. 我能说清游戏主循环的三件事：**看输入 → 更新状态 → 画画面**。
 > 3. 我能用 `fill`、`draw.circle`、`draw.rect` 画出"代码岛的清晨"。
 >
-> **预计用时**：25 分钟　|　**准备**：28 的项目做完；电脑上能正常运行 Python
+> **预计用时**：阅读 25 分钟 / 含练习 60 分钟　|　**准备**：28 的项目做完；电脑上能正常运行 Python
 
 ## 从一个问题开始
 
@@ -63,13 +63,17 @@ pygame 是一个专门做游戏的工具箱，里面装好了：
 
 ### 先安装
 
-在命令行里输入：
+**用 Thonny 的同学，走这条路**：打开 Thonny，点菜单 **工具（Tools）→ 管理包（Manage packages）**，在搜索框输入 `pygame`，点安装。Thonny 自带一个独立的 Python，命令行的 `py -m pip` 可能装到了另一个 Python 里，回到 Thonny 仍然会报 `ModuleNotFoundError`——所以用 Thonny，就只在它的管理包里装。
+
+**不用 Thonny 的同学**：在命令行里输入：
 
 ```
 py -m pip install pygame
 ```
 
-装好后，用两行代码检查：
+macOS 上把 `py` 换成 `python3`。
+
+装好后，用两行代码检查（在 Thonny 的 Shell 或命令行里都行）：
 
 ```python
 import pygame
@@ -78,7 +82,7 @@ print(pygame.version.ver)
 
 能看到版本号（例如 `2.6.1`），就说明装好了。
 
-> **装不上怎么办？** 先看你的 Python 版本。pygame 2.6.1 对最新的 Python 3.14 还没有现成安装包，可以改用 Python 3.13：`py -3.13 -m pip install pygame`。如果提示找不到 `py`，就把命令里的 `py` 换成 `python`。
+> **装不上怎么办？** 先看你的 Python 版本。pygame 2.6.1 目前只提供到 Python 3.13 的安装包，3.14 及更新版本还没有，可以改用 Python 3.13：`py -3.13 -m pip install pygame`。如果提示找不到 `py`，就把命令里的 `py` 换成 `python`。
 
 > **特别注意**：你的程序文件千万不要命名为 `pygame.py`，否则 Python 会先导入你自己的文件，而不是真正的 pygame。
 
@@ -323,104 +327,19 @@ TypeError: center argument must be a pair of numbers
 
 **第 1 题**　把窗口改成 1000×700，标题改成"我的游戏"。
 
-<details><summary>参考答案</summary>
-
-```python
-screen = pygame.display.set_mode((1000, 700))
-pygame.display.set_caption("我的游戏")
-```
-
-宽和高写进元组里，顺序是"先宽后高"。
-
-</details>
-
 **第 2 题**　把太阳改成红色，半径改成 100。
-
-<details><summary>参考答案</summary>
-
-```python
-pygame.draw.circle(screen, (255, 0, 0), (650, 100), 100)
-```
-
-把颜色改成 `(255, 0, 0)`，把最后一个参数 `60` 改成 `100`。
-
-</details>
 
 ### ⭐⭐ 提升
 
 **第 3 题**　在草地上画一棵树：棕色树干用 `rect`，绿色树冠用三个圆。
 
-<details><summary>参考答案</summary>
-
-```python
-# 树干
-pygame.draw.rect(screen, (139, 90, 43), (380, 450, 40, 100))
-# 树冠
-pygame.draw.circle(screen, (60, 160, 80), (400, 430), 60)
-pygame.draw.circle(screen, (60, 160, 80), (360, 450), 45)
-pygame.draw.circle(screen, (60, 160, 80), (440, 450), 45)
-```
-
-先画树干，再画树冠，后画的会盖住先画的。
-
-</details>
-
 **第 4 题**　画一个红绿灯：深灰色长方形灯箱，里面竖着三个圆——红、黄、绿。
-
-<details><summary>参考答案</summary>
-
-```python
-# 灯箱
-pygame.draw.rect(screen, (60, 60, 60), (60, 200, 80, 220))
-# 三个灯
-pygame.draw.circle(screen, (255, 0, 0), (100, 240), 25)
-pygame.draw.circle(screen, (255, 220, 0), (100, 310), 25)
-pygame.draw.circle(screen, (0, 200, 0), (100, 380), 25)
-```
-
-三个圆的 x 都是 100，y 分别增加 70，就竖着排好了。
-
-</details>
 
 ### ⭐⭐⭐ 挑战
 
 **第 5 题**　用 `for` 循环，在窗口中间横着画 5 个圆，每个圆间隔 150。
 
-<details><summary>参考答案</summary>
-
-```python
-for i in range(5):
-    x = 100 + i * 150
-    pygame.draw.circle(screen, (255, 255, 255), (x, 300), 50)
-```
-
-`i` 从 0 到 4，`x` 依次是 100、250、400、550、700。
-
-</details>
-
 **第 6 题**　用双层 `for` 循环画一个 4×4 的方格棋盘，相邻格子颜色一深一浅。
-
-<details><summary>参考答案</summary>
-
-```python
-size = 80
-
-for row in range(4):
-    for col in range(4):
-        x = col * size
-        y = 200 + row * size
-
-        if (row + col) % 2 == 0:
-            color = (255, 255, 255)
-        else:
-            color = (80, 80, 80)
-
-        pygame.draw.rect(screen, color, (x, y, size, size))
-```
-
-`row + col` 是偶数画白色，是奇数画深灰色；一格 80×80，正好交错开。
-
-</details>
 
 ## 🏆 今日徽章：**开窗徽章**
 

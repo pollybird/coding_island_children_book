@@ -6,7 +6,7 @@
 > 2. 我能判断一行代码到底"在圈里"还是"在圈外"。
 > 3. 我能用几行循环代码让海龟画出一朵会变色的星形花。
 >
-> **预计用时**：25 分钟　|　**准备**：Python 3、这一讲要真的动手敲，光看是学不会循环的
+> **预计用时**：阅读 25 分钟 / 含练习 60 分钟　|　**准备**：Python 3、这一讲要真的动手敲，光看是学不会循环的
 
 ## 从一个问题开始
 
@@ -393,43 +393,11 @@ for i in range(2, 8, 2):
     print(i, end=" ")
 ```
 
-<details><summary>参考答案</summary>
-
-`2 4 6`。从 2 开始，每次加 2，够到 8 之前就停（包左不包右），所以取到 2、4、6，共 3 次。
-
-</details>
-
 **第 2 题**　用循环打印倒计时：`10 9 8 7 6 5 4 3 2 1`，循环结束后另起一行打印 `发射!`。
-
-<details><summary>参考答案</summary>
-
-```python
-for i in range(10, 0, -1):
-    print(i, end=" ")
-
-print("\n发射!")
-```
-
-`print("\n发射!")` 必须不缩进——它在循环外，只执行一次。写进循环里就会打印 10 个"发射!"。
-
-</details>
 
 ### ⭐⭐ 提升
 
 **第 3 题**　用累加器算出 1 到 50 里**所有奇数**的和。
-
-<details><summary>参考答案</summary>
-
-```python
-total = 0
-for i in range(1, 51, 2):
-    total = total + i
-print(total)
-```
-
-答案 **625**。两个检查点：`range(1, 51, 2)`（想数到 50，右端写 51），`total = 0` 在循环外。
-
-</details>
 
 **第 4 题**　预测这段代码的输出，说清"为什么"，再运行验证：
 
@@ -440,56 +408,11 @@ for i in range(1, 4):
 print("C")
 ```
 
-<details><summary>参考答案</summary>
-
-```
-A
-B
-A
-B
-A
-B
-C
-```
-
-A 和 B 都在圈里，各跑 3 次（一共 6 行）；C 在圈外，只跑 1 次。
-
-</details>
-
 ### ⭐⭐⭐ 挑战
 
 **第 5 题（turtle）**　用循环画一个**五角星**。提示：五角星有 5 个顶点，每个顶点转过的角度是 144 度。
 
-<details><summary>参考答案</summary>
-
-```python
-import turtle
-
-t = turtle.Turtle()
-t.pensize(3)
-
-for _ in range(5):
-    t.forward(150)
-    t.left(144)
-
-turtle.done()
-```
-
 **第 6 题**　不用 `range(1, 101, 2)`，只用最普通的 `for i in range(1, 101):` 和一句话里的 `%`，也算出 1 到 100 奇数的和。（提示：`if i % 2 == 1:`，想一想它要不要缩进到 `for` 里面、下面的 `total` 又要缩进几格。）
-
-<details><summary>参考答案</summary>
-
-```python
-total = 0
-for i in range(1, 101):
-    if i % 2 == 1:
-        total = total + i
-print(total)
-```
-
-答案 **2500**。这题真正在练的是**两层缩进**：`if` 缩进 4 格（属于 for），`total` 缩进 8 格（属于 if，也就间接属于 for）。画出"变量追踪表"的前三行，能帮你确认自己真的跟上了。
-
-</details>
 
 ## 🏆 今日徽章：**自动化徽章**
 

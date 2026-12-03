@@ -6,7 +6,7 @@
 > 2. 我能用 `break` 踩刹车、`continue` 跳一站，说清两者到底差在哪。
 > 3. 我能做出《猜数字·完整对战版》，并用哨兵值 `-1` 结束一串输入。
 >
-> **预计用时**：30 分钟　|　**准备**：第13讲的 `for`、第12讲的 `if` 和 `random` 在手
+> **预计用时**：阅读 30 分钟 / 含练习 90 分钟　|　**准备**：第13讲的 `for`、第12讲的 `if` 和 `random` 在手
 
 ## 从一个问题开始
 
@@ -353,114 +353,19 @@ while n > 0:
 
 **第 1 题**　用 `while` 打印 5、4、3、2、1，最后打印"发射！"。
 
-<details><summary>参考答案</summary>
-
-```python
-count = 5
-
-while count > 0:
-    print(count)
-    count = count - 1
-
-print("发射！")
-```
-
-检查点：`count = count - 1` 必须在循环体里，而且不能让 `print` 把它挤到外面。
-
-</details>
-
 **第 2 题**　用 `while` 求 1 到 100 的和。
-
-<details><summary>参考答案</summary>
-
-```python
-n = 1
-total = 0
-
-while n <= 100:
-    total = total + n
-    n = n + 1
-
-print(total)
-```
-
-输出 `5050`。`total` 是累加器（第13讲），`n` 是计数器；两个都要在循环体里更新。
-
-</details>
 
 ### ⭐⭐ 提升
 
 **第 3 题**　打印 1 到 10，但遇到 7 就立刻停止，后面的 8、9、10 都不打印。
 
-<details><summary>参考答案</summary>
-
-```python
-for i in range(1, 11):
-    if i == 7:
-        break
-    print(i)
-```
-
-`break` 一执行，整个循环立刻结束，所以只打印 1 到 6。
-
-</details>
-
 **第 4 题**　打印 1 到 10，但跳过 3 的倍数（3、6、9）。
-
-<details><summary>参考答案</summary>
-
-```python
-for i in range(1, 11):
-    if i % 3 == 0:
-        continue
-    print(i)
-```
-
-`continue` 只跳过当前这一轮，所以 3、6、9 不打印，其他数字照常。
-
-</details>
 
 ### ⭐⭐⭐ 挑战
 
 **第 5 题**　不断输入分数，输入 `-1` 时结束，最后打印总分和平均分。
 
-<details><summary>参考答案</summary>
-
-```python
-total = 0
-count = 0
-
-while True:
-    score = int(input("请输入分数（输入 -1 结束）："))
-
-    if score == -1:
-        break
-
-    total = total + score
-    count = count + 1
-
-print("总分：", total)
-print("平均分：", total / count)
-```
-
-`-1` 是哨兵值，不是分数。注意：这个版本假设你至少输入了一个分数，否则 `count` 是 0，最后求平均分会触发 `ZeroDivisionError`。可以自己加一个 `if count > 0:` 保护。
-
-</details>
-
 **第 6 题**　用嵌套循环打印九九乘法表。
-
-<details><summary>参考答案</summary>
-
-```python
-for row in range(1, 10):
-    for col in range(1, row + 1):
-        print(f"{col}×{row}={col*row}", end="  ")
-    print()
-```
-
-外层 `row` 管行，内层 `col` 管列；`print()` 在外层里、内层外，负责每行结束后换行。
-
-</details>
 
 ## 🏆 今日徽章：**循环掌控徽章**
 

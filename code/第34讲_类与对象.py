@@ -9,7 +9,7 @@ screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("会自己动的苹果")
 
 clock = pygame.time.Clock()
-font = pygame.font.SysFont("simhei", 36)
+font = pygame.font.SysFont("simhei,microsoftyahei,pingfangsc,arialunicode", 36)
 
 
 class Apple:

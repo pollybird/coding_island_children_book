@@ -9,8 +9,8 @@ screen = pygame.display.set_mode((800, 600))
 pygame.display.set_caption("接球闯关版")
 
 clock = pygame.time.Clock()
-font = pygame.font.SysFont("simhei", 36)
-big_font = pygame.font.SysFont("simhei", 64)
+font = pygame.font.SysFont("simhei,microsoftyahei,pingfangsc,arialunicode", 36)
+big_font = pygame.font.SysFont("simhei,microsoftyahei,pingfangsc,arialunicode", 64)
 
 LEVEL_TARGET = 5
 MAX_LEVEL = 3

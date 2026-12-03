@@ -6,7 +6,7 @@
 > 2. 我能用速度变量让小球沿 x、y 两个方向移动。
 > 3. 我能写出碰到四面墙会反弹的小球。
 >
-> **预计用时**：25 分钟　|　**准备**：29 的 pygame 窗口、主循环、坐标和 `tick(60)` 在手
+> **预计用时**：阅读 25 分钟 / 含练习 60 分钟　|　**准备**：29 的 pygame 窗口、主循环、坐标和 `tick(60)` 在手
 
 ## 从一个问题开始
 
@@ -259,125 +259,19 @@ x + speed_x
 
 **第 1 题**　把 `speed_x` 改成 10，看看球快了多少。
 
-<details><summary>参考答案</summary>
-
-```python
-speed_x = 10
-```
-
-数字越大，每帧挪得越远，球看起来越快。
-
-</details>
-
 **第 2 题**　把球的颜色改成绿色，半径改成 50。
-
-<details><summary>参考答案</summary>
-
-```python
-radius = 50
-pygame.draw.circle(screen, (60, 180, 90), (x, y), radius)
-```
-
-注意：半径变大后，碰墙的边界也要跟着用 `radius` 算，不能写死 30。
-
-</details>
 
 ### ⭐⭐ 提升
 
 **第 3 题**　只让球上下移动，不左右移动。
 
-<details><summary>参考答案</summary>
-
-```python
-speed_x = 0
-speed_y = 3
-```
-
-`speed_x = 0` 表示横向每帧走 0 像素，球就只在竖直方向动。
-
-</details>
-
 **第 4 题**　让球沿 45 度斜线移动。
-
-<details><summary>参考答案</summary>
-
-```python
-speed_x = 3
-speed_y = 3
-```
-
-两个方向每帧走的距离一样，走出来的就是 45 度斜线。
-
-</details>
 
 ### ⭐⭐⭐ 挑战
 
 **第 5 题**　每碰一次墙，让球的颜色在橙色和紫色之间切换。
 
-<details><summary>参考答案</summary>
-
-```python
-bounce_count = 0
-
-# 在每一条碰墙分支里，反向的同时加一句：
-bounce_count = bounce_count + 1
-
-# 画球之前，根据碰墙次数选颜色：
-if bounce_count % 2 == 0:
-    color = (255, 140, 60)
-else:
-    color = (160, 100, 220)
-
-pygame.draw.circle(screen, color, (x, y), radius)
-```
-
-左右上下四条碰墙分支都要加 `bounce_count = bounce_count + 1`。碰一次加一，`% 2` 判断奇偶：偶数橙色，奇数紫色。
-
-</details>
-
 **第 6 题**　再增加一个小球，让两个球各自弹跳。
-
-<details><summary>参考答案</summary>
-
-```python
-x = 100
-y = 100
-speed_x = 3
-speed_y = 2
-
-x2 = 600
-y2 = 400
-speed_x2 = -4
-speed_y2 = 3
-```
-
-两个球各用一套变量，各自更新、各自判碰墙、各自画圆：
-
-```python
-x = x + speed_x
-y = y + speed_y
-x2 = x2 + speed_x2
-y2 = y2 + speed_y2
-
-if x < radius or x > 800 - radius:
-    speed_x = -speed_x
-if y < radius or y > 600 - radius:
-    speed_y = -speed_y
-if x2 < radius or x2 > 800 - radius:
-    speed_x2 = -speed_x2
-if y2 < radius or y2 > 600 - radius:
-    speed_y2 = -speed_y2
-
-screen.fill((135, 206, 235))
-pygame.draw.circle(screen, (255, 140, 60), (x, y), radius)
-pygame.draw.circle(screen, (100, 180, 255), (x2, y2), radius)
-```
-
-两个球还能勉强写；如果有 10 个球，变量就乱成一团了。这个问题，第34讲会用"类"来解决。
-
-上面的碰墙判断为了简短，省略了"先贴墙"的两行；正式写的时候，请按正文补上 `x = radius` 这类贴墙动作。
-
-</details>
 
 ## 🏆 今日徽章：**弹跳徽章**
 

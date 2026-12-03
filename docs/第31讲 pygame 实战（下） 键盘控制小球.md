@@ -6,7 +6,7 @@
 > 2. 我能用方向键控制小球上下左右移动，并把它限制在窗口内。
 > 3. 我能加载 PNG 图片，用 `convert_alpha()` 和 `blit()` 把角色画到指定位置。
 >
-> **预计用时**：25 分钟　|　**准备**：第30讲的坐标、速度、反弹；配套素材 `code/小球.png`
+> **预计用时**：阅读 25 分钟 / 含练习 60 分钟　|　**准备**：第30讲的坐标、速度、反弹；配套素材 `code/小球.png`
 
 ## 从一个问题开始
 
@@ -270,96 +270,19 @@ TypeError: invalid destination position for blit
 
 **第 1 题**　把速度从 5 改成 10，体验一下"加速"。
 
-<details><summary>参考答案</summary>
-
-```python
-speed = 10
-```
-
-每帧移动的像素变多，小球跑得更快。
-
-</details>
-
 **第 2 题**　让小球一开始就出现在窗口右下角附近。
-
-<details><summary>参考答案</summary>
-
-```python
-x = 650
-y = 450
-```
-
-图片大小是 96×96，`x` 最多到 `800 - 96 = 704`，`y` 最多到 `600 - 96 = 504`，所以 650 和 450 都在范围内。
-
-</details>
 
 ### ⭐⭐ 提升
 
 **第 3 题**　改成"按一下走一步"：每按一次方向键，小球移动 20 像素。
 
-<details><summary>参考答案</summary>
-
-```python
-if event.type == pygame.KEYDOWN:
-    if event.key == pygame.K_LEFT:
-        x = x - 20
-    if event.key == pygame.K_RIGHT:
-        x = x + 20
-    if event.key == pygame.K_UP:
-        y = y - 20
-    if event.key == pygame.K_DOWN:
-        y = y + 20
-```
-
-这段代码放在 `for event in pygame.event.get():` 里面。按一下才触发一次，按住不会连续移动。
-
-</details>
-
 **第 4 题**　按住 Shift 时，小球移动得更快。
-
-<details><summary>参考答案</summary>
-
-```python
-speed = 5
-if keys[pygame.K_LSHIFT]:
-    speed = 12
-```
-
-每帧先看 Shift 有没有被按住，再决定这一帧的速度。
-
-</details>
 
 ### ⭐⭐⭐ 挑战
 
 **第 5 题**　按一下空格键，让小球回到窗口正中间。
 
-<details><summary>参考答案</summary>
-
-```python
-if event.type == pygame.KEYDOWN:
-    if event.key == pygame.K_SPACE:
-        x = 800 // 2 - width // 2
-        y = 600 // 2 - height // 2
-```
-
-`800 // 2` 是窗口中心，再减去图片宽的一半，图片的中心就对准窗口中心了。
-
-</details>
-
 **第 6 题**　把小球图片缩小一半再显示。
-
-<details><summary>参考答案</summary>
-
-```python
-player = pygame.image.load("小球.png").convert_alpha()
-player = pygame.transform.scale(player, (48, 48))
-width = player.get_width()
-height = player.get_height()
-```
-
-`pygame.transform.scale(图片, (宽, 高))` 是现成玩具，作用是把图片缩放到指定大小；缩放后要重新取宽高。
-
-</details>
 
 ## 🏆 今日徽章：**遥控徽章**
 

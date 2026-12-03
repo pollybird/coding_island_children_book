@@ -1,0 +1,8 @@
+# 构建 PDF（tools/build_book.py）
+markdown>=3.5
+pymupdf>=1.24
+playwright>=1.40
+pygments>=2.17
+
+# 第29讲起的 pygame 演示与 tests/test_demo_smoke.py
+pygame==2.6.1

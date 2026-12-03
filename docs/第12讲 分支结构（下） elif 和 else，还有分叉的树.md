@@ -6,7 +6,7 @@
 > 2. 我能用 `elif` 写多路选择，并说清"从上往下，第一个成立就进去，后面的不再看"。
 > 3. 我能用 `random.randint` 做出《猜数字·提示版》，并避开"顺序写反"的坑。
 >
-> **预计用时**：25 分钟　|　**准备**：编辑器，第11讲的 `if` 和缩进在手
+> **预计用时**：阅读 25 分钟 / 含练习 60 分钟　|　**准备**：编辑器，第11讲的 `if` 和缩进在手
 
 ## 从一个问题开始
 
@@ -305,62 +305,11 @@ SyntaxError: expected ':'
 
 **第 1 题**　写一个分数等级判定：90 分及以上"优秀"，60 分及以上"及格"，其余"不及格"。
 
-<details><summary>参考答案</summary>
-
-```python
-score = int(input("请输入分数："))
-
-if score >= 90:
-    print("优秀")
-elif score >= 60:
-    print("及格")
-else:
-    print("不及格")
-```
-
-检查点：`>= 90` 必须在 `>= 60` 前面。顺序反了，95 分会先被"及格"接走。
-
-</details>
-
 **第 2 题**　判断一个整数是奇数还是偶数。
-
-<details><summary>参考答案</summary>
-
-```python
-number = int(input("请输入一个整数："))
-
-if number % 2 == 0:
-    print("偶数")
-else:
-    print("奇数")
-```
-
-`% 2` 的余数是 0，就是偶数；否则是奇数。第6讲学过的取余，在这里派上大用场。
-
-</details>
 
 ### ⭐⭐ 提升
 
 **第 3 题**　写一个穿衣建议：低于 0 度"羽绒服"，低于 15 度"外套"，低于 25 度"长袖"，其余"短袖"。
-
-<details><summary>参考答案</summary>
-
-```python
-temperature = int(input("今天几度？"))
-
-if temperature < 0:
-    print("羽绒服")
-elif temperature < 15:
-    print("外套")
-elif temperature < 25:
-    print("长袖")
-else:
-    print("短袖")
-```
-
-因为**先严后宽**，每个 `elif` 只需要写"上界"，不用再写"下界"。比如走到 `temperature < 15` 时，已经隐含了"不低于 0 度"。
-
-</details>
 
 **第 4 题**　下面这段想给 95 分判"优秀"，却输出了"及格"。找出原因并改正：
 
@@ -373,74 +322,11 @@ elif score >= 90:
     print("优秀")
 ```
 
-<details><summary>参考答案</summary>
-
-因为第一个条件 `score >= 60` 太宽松，95 分一进来就被"及格"接走了，后面的 `elif` 永远轮不到。
-
-改正：把最严格的条件放前面。
-
-```python
-score = 95
-
-if score >= 90:
-    print("优秀")
-elif score >= 60:
-    print("及格")
-```
-
-**这不是语法错误，是逻辑错误。程序不报错，但结果不对——这种错最难查。**
-
-</details>
-
 ### ⭐⭐⭐ 挑战
 
 **第 5 题**　把猜数字改成 1 到 100：程序随机想一个数，你猜一次，它提示偏大、偏小或猜对，最后公布答案。
 
-<details><summary>参考答案</summary>
-
-```python
-import random
-
-secret = random.randint(1, 100)
-guess = int(input("猜一个 1 到 100 的数字："))
-
-if guess == secret:
-    print("恭喜，猜对了！")
-elif guess > secret:
-    print("偏大了")
-else:
-    print("偏小了")
-
-print(f"答案是 {secret}。")
-```
-
-检查点：`random.randint(1, 100)` 两头都包含；`==` 的判断必须放在 `>` 前面。
-
-</details>
-
 **第 6 题**　做一台《心情匹配机》：输入"开心 / 难过 / 紧张"，分别推荐一首歌和一个零食；输入其他内容时，给一句通用安慰。
-
-<details><summary>参考答案</summary>
-
-```python
-mood = input("今天心情怎么样？（开心/难过/紧张）")
-
-if mood == "开心":
-    print("推荐歌曲：《小跳蛙》")
-    print("推荐零食：冰淇淋")
-elif mood == "难过":
-    print("推荐歌曲：《稻香》")
-    print("推荐零食：巧克力")
-elif mood == "紧张":
-    print("推荐歌曲：《阳光总在风雨后》")
-    print("推荐零食：热牛奶")
-else:
-    print("不管什么心情，先喝口水，深呼吸。")
-```
-
-三个 `elif` 接住三种心情，最后的 `else` 兜住所有其他输入。**这就是"多路选择 + 兜底"的标准结构。**
-
-</details>
 
 ## 🏆 今日徽章：**多路徽章**
 

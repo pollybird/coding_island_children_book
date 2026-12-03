@@ -6,7 +6,9 @@
 依赖：
     python -m pip install -r requirements.txt
 
-需要系统安装 Microsoft Edge：排版阶段由 Playwright 通过 channel="msedge" 调用。
+浏览器：默认使用 Playwright 自带的 Chromium，需先执行
+    python -m playwright install chromium
+Windows 本地未安装 Chromium 时，会自动回退到系统 Microsoft Edge。
 输出：
     release/代码岛小学生零基础编程.pdf
 """
@@ -560,12 +562,26 @@ def build_html(sections, page_map):
     return "\n".join(parts)
 
 
+def launch_browser(p):
+    """优先使用 Playwright 自带 Chromium（Linux/CI 可用），失败再回退到系统 Edge。"""
+    try:
+        return p.chromium.launch()
+    except Exception as exc:
+        try:
+            return p.chromium.launch(channel="msedge")
+        except Exception:
+            raise RuntimeError(
+                "无法启动浏览器。请先执行 `python -m playwright install chromium`；"
+                "Windows 本地也可安装 Microsoft Edge 后重试。"
+            ) from exc
+
+
 def render_pdf(html_text, out_pdf):
     html_path = TMP / "book.html"
     html_path.write_text(html_text, encoding="utf-8")
     uri = html_path.as_uri()
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="msedge")
+        browser = launch_browser(p)
         page = browser.new_page()
         page.goto(uri, wait_until="load", timeout=120000)
         page.emulate_media(media="print")

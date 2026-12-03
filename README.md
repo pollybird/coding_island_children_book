@@ -170,12 +170,15 @@ python code/第38讲_接球闯关版.py
 
 ## 构建 PDF
 
-需要本机安装 Microsoft Edge（排版由 Playwright 调用系统 Edge）：
+排版使用 Playwright 自带的 Chromium，首次构建前安装一次浏览器内核：
 
 ```bash
 python -m pip install -r requirements.txt
+python -m playwright install chromium
 python tools/build_book.py
 ```
+
+Windows 本地未安装 Chromium 时会自动回退到系统 Microsoft Edge。
 
 输出到 `release/代码岛小学生零基础编程.pdf`；`release/` 与 PDF 已列入 `.gitignore`，通过 Release 附件分发。
 

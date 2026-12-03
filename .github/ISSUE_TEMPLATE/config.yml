@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 阅读全书
+    url: https://github.com/pollybird/coding_island_children_book#完整目录
+    about: 在提交问题前，可先查阅目录与对应讲次。
+  - name: 下载 PDF
+    url: https://github.com/pollybird/coding_island_children_book/releases
+    about: 最新版 PDF 作为 Release 附件提供下载。

@@ -1,0 +1,70 @@
+name: 问题反馈
+description: 报告书稿错误、代码无法运行、配图或排版问题
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先搜索已有 Issue，避免重复提交。
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 书稿内容错误（知识点、表述、答案）
+        - 示例代码无法运行或结果不符
+        - 配图缺失、错位或无法加载
+        - 排版、链接或格式问题
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: 涉及讲次或文件
+      description: 例如「第 29 讲」或「docs/参考答案.md」
+      placeholder: 第 29 讲
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: 问题描述
+      description: 引用相关原文或代码，并说明问题所在
+      placeholder: |
+        原文/代码：……
+        问题：……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果或修改建议
+      placeholder: 建议改为……
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤（代码问题必填）
+      description: 请粘贴完整报错信息
+      placeholder: |
+        1. 运行 python code/第29讲_pygame登场.py
+        2. 出现报错：……
+      render: shell
+
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境（代码问题必填）
+      placeholder: Windows 11 / Python 3.13 / Thonny 4.x 或命令行
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或补充信息
+      description: 可直接拖拽图片到此处

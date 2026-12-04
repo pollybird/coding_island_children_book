@@ -13,7 +13,7 @@
 
 请先搜索已有 Issue，避免重复。提问时尽量附上：
 
-- 涉及的讲次或文件名，例如「第 29 讲」或 `docs/第29讲 pygame 登场 推开游戏神殿的大门.md`；
+- 涉及的讲次或文件名，例如「第 30 讲」或 `docs/第30讲 pygame 登场 推开游戏神殿的大门.md`；
 - 原文位置：引用一小段原文，或注明小节标题、页码、截图；
 - 问题说明与你的建议；
 - 代码问题请附上完整报错信息和运行环境（操作系统、Python 版本、Thonny 或命令行）。
@@ -22,7 +22,7 @@
 
 ## 提交代码或书稿修改
 
-1. Fork 仓库，从 `main` 切出分支，例如 `fix/第29讲-pygame-安装`；
+1. Fork 仓库，从 `main` 切出分支，例如 `fix/第30讲-pygame-安装`；
 2. 完成修改，按下方规范自检；
 3. 向 `main` 提交 Pull Request，说明改动内容与原因；
 4. 等待维护者审阅，必要时按讨论继续修改。
@@ -41,7 +41,7 @@
 
 ## 示例代码规范
 
-- 示例代码放在 `code/`，文件名与讲次对应，例如 `第29讲_pygame登场.py`。
+- 示例代码放在 `code/`，文件名与讲次对应，例如 `第30讲_pygame登场.py`。
 - 代码需能直接运行，避免依赖未说明的第三方库；确需安装的库在正文和代码注释中写明安装方式。
 - 修改演示代码后，请运行冒烟测试：
 
@@ -56,7 +56,8 @@ PDF 不进入源码仓库，通过 Release 附件分发。构建步骤：
 ```bash
 python -m pip install -r requirements.txt
 python -m playwright install chromium
-python tools/build_book.py
+python tools/build_pdf.py     # 生成 PDF
+python tools/build_epub.py    # 生成 EPUB
 ```
 
 输出到 `release/代码岛小学生零基础编程.pdf`。Windows 本地未安装 Chromium 时会自动回退到系统 Microsoft Edge。请勿将生成的 PDF 提交到仓库。

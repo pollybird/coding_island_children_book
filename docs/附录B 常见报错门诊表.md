@@ -34,6 +34,7 @@ ZeroDivisionError: division by zero
 | `SyntaxError: expected ':'` | 这里应该有个冒号 | `if x > 0` 后面忘写 `:` | 在 `if`、`for`、`while`、`def`、`class` 行尾补 `:` |
 | `IndentationError: expected an indented block after 'if' statement on line 1` | `if` 里面没有缩进 | `if` 的下一行顶格写 | 下一行缩进 4 个空格 |
 | `IndentationError: unexpected indent` | 这里不该缩进 | 复制代码多带了空格 | 删掉多余空格，和上一行对齐 |
+| `TabError: inconsistent use of tabs and spaces in indentation` | 缩进里混用了 Tab 和空格 | 复制来的代码用 Tab，自己手敲的是空格 | 全部改成 4 个空格，编辑器里开启"Tab 转空格" |
 | `SyntaxError: '(' was never closed` | 左括号没关上 | `print((1 + 2)` | 补上右括号 |
 | `SyntaxError: invalid character '“' (U+201C)` | 用了中文引号 | `print(“你好”)` | 切成英文引号 `" "` |
 | `SyntaxError: closing parenthesis ')' does not match opening parenthesis '['` | 括号种类配错 | `print([1, 2)` | `[` 配 `]`，`(` 配 `)` |
@@ -107,6 +108,7 @@ ZeroDivisionError: division by zero
 | --- | --- |
 | `SyntaxError` | 语法写错了，Python 读不懂 |
 | `IndentationError` | 缩进没排好队 |
+| `TabError` | 缩进里混用了 Tab 和空格 |
 | `NameError` | 名字不认识 |
 | `TypeError` | 类型不匹配 |
 | `ValueError` | 类型对，但值不对 |

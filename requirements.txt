@@ -1,8 +1,9 @@
-# 构建 PDF（tools/build_book.py）
+# 构建 PDF（tools/build_pdf.py）与 EPUB（tools/build_epub.py）
 markdown>=3.5
 pymupdf>=1.24
 playwright>=1.40
 pygments>=2.17
+ebooklib>=0.18
 
 # 第29讲起的 pygame 演示与 tests/test_demo_smoke.py
 pygame==2.6.1

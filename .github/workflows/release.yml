@@ -1,0 +1,64 @@
+name: Release Build
+
+# 发布 Release 时自动构建 PDF 与 EPUB 产物，并作为附件上传到该 Release。
+# 也可手动触发（workflow_dispatch），用于对已有 tag 重新构建产物。
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要上传产物的 Release tag（手动触发时必填）"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install CJK fonts
+        # build_pdf.py 的字体栈含 "Microsoft YaHei"，Ubuntu 上不存在，
+        # 需安装 Noto CJK 让 Chromium/fontconfig 回退，否则中文渲染为豆腐块。
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Install Playwright Chromium (with system deps)
+        run: python -m playwright install --with-deps chromium
+
+      - name: Build PDF
+        run: python tools/build_pdf.py
+
+      - name: Build EPUB
+        run: python tools/build_epub.py
+
+      - name: Verify artifacts
+        run: |
+          ls -lh release/
+          test -n "$(ls release/*.pdf 2>/dev/null)" || { echo "PDF 产物缺失"; exit 1; }
+          test -n "$(ls release/*.epub 2>/dev/null)" || { echo "EPUB 产物缺失"; exit 1; }
+
+      - name: Upload artifacts to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name || inputs.tag }}
+          files: |
+            release/*.pdf
+            release/*.epub

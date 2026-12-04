@@ -1,7 +1,7 @@
 """生成《代码岛小学生零基础编程》彩色 PDF。
 
 用法：
-    python tools/build_book.py
+    python tools/build_pdf.py
 
 依赖：
     python -m pip install -r requirements.txt
@@ -50,8 +50,8 @@ PARTS = [
     ("第一篇 · 让程序开口说话", range(1, 4)),
     ("第二篇 · 让程序会算会想", range(4, 11)),
     ("第三篇 · 让程序学会选择和坚持", range(11, 15)),
-    ("第四篇 · 让程序记住一大串东西", range(15, 30)),
-    ("第五篇 · 让程序自己管理自己", range(30, 39)),
+    ("第四篇 · 让程序记住一大串东西", range(15, 31)),
+    ("第五篇 · 让程序自己管理自己", range(31, 41)),
 ]
 
 

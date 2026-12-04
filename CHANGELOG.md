@@ -2,6 +2,10 @@
 
 ## [未发布]
 
+### 修订
+
+- Release 工作流：附件上传改用 `gh release upload`，把中文书名文件重命名为版本化 ASCII 文件名（`coding_island_children_book_v<tag>.pdf/.epub`），与历史版本命名一致。
+
 ## [3.0.0] - 2026-12-04
 
 ### 新增

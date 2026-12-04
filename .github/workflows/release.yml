@@ -56,9 +56,14 @@ jobs:
           test -n "$(ls release/*.epub 2>/dev/null)" || { echo "EPUB 产物缺失"; exit 1; }
 
       - name: Upload artifacts to Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.event.release.tag_name || inputs.tag }}
-          files: |
-            release/*.pdf
-            release/*.epub
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        # 用 runner 预装的 gh 上传；源文件为中文书名，上传时重命名为版本化 ASCII 文件名
+        # （coding_island_children_book_v<tag>.pdf/.epub），与历史版本命名一致。
+        # 语法：本地路径#上传后附件名；--clobber 允许手动重建时覆盖已有附件。
+        run: |
+          gh release upload "$TAG" \
+            "release/代码岛小学生零基础编程.pdf#coding_island_children_book_${TAG}.pdf" \
+            "release/代码岛小学生零基础编程.epub#coding_island_children_book_${TAG}.epub" \
+            --clobber

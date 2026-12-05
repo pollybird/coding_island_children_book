@@ -110,7 +110,8 @@
 | 图标 | 中文 | English | 孩子话 | 小例子 |
 | --- | --- | --- | --- | --- |
 | t | 海龟绘图 | turtle | 会画画的海龟 | `turtle.forward(100)` |
-| (x,y) | 坐标 | coordinate | 用两个数确定位置 | `(0, 0)` 是窗口左上角 |
+| (x,y) | 坐标（turtle） | coordinate | 用两个数确定位置 | `(0, 0)` 是画布中心，y 向上 |
+| (x,y) | 坐标（pygame） | coordinate | 用两个数确定位置 | `(0, 0)` 是窗口左上角，y 向下 |
 | px | 像素 | pixel | 屏幕上的一个小点 | 窗口 800×600 |
 | RGB | 颜色 | RGB color | 用红绿蓝三个数配颜色 | `(255, 0, 0)` 是红色 |
 | py | pygame | pygame | 做游戏的 Python 库 | `pygame.init()` |

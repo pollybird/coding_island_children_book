@@ -43,6 +43,11 @@ jobs:
       - name: Install Playwright Chromium (with system deps)
         run: python -m playwright install --with-deps chromium
 
+      - name: Run smoke tests
+        # 发布产物前先跑冒烟测试：code/ 下演示脚本必须能编译并正常启动结束，
+        # 避免带着跑不起来的代码发布。依赖已随 requirements.txt 安装完成。
+        run: python -m unittest discover -s tests -v
+
       - name: Build PDF
         run: python tools/build_pdf.py
 

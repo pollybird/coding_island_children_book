@@ -1,4 +1,4 @@
-# 第32讲 接住一个球：矩形碰撞与得分
+# 第33讲 接住一个球：矩形碰撞与得分
 import random
 
 import pygame

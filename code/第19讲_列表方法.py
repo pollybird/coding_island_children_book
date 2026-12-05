@@ -1,4 +1,4 @@
-# 第18讲 列表方法
+# 第19讲 列表方法
 fruits = ["苹果", "香蕉", "橘子"]
 fruits.append("葡萄")
 print(fruits)

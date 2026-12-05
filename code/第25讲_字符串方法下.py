@@ -1,4 +1,4 @@
-# 第24讲 字符串方法（下）
+# 第25讲 字符串方法（下）
 text = "小明 小红 小刚"
 names = text.split()
 print(names)

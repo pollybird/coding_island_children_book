@@ -1,4 +1,4 @@
-# 第30讲 pygame 实战（上）：会动的小球
+# 第31讲 pygame 实战（上）：会动的小球
 import pygame
 
 pygame.init()

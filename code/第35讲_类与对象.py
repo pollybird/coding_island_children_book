@@ -1,4 +1,4 @@
-# 第34讲 类与对象：造一个会自己动的苹果
+# 第35讲 类与对象：造一个会自己动的苹果
 import random
 
 import pygame

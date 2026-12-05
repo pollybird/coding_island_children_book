@@ -1,4 +1,4 @@
-# 第38讲 毕业项目：接球闯关版
+# 第40讲 毕业项目：接球闯关版
 import random
 
 import pygame

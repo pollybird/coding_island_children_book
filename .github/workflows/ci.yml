@@ -1,0 +1,32 @@
+name: CI
+
+# 代码门禁：每次推送到 main 或向 main 提 PR 时运行冒烟测试，
+# 拦截语法错误或跑不起来的演示代码，避免坏代码合并进主干。
+# 冒烟测试覆盖 code/ 下全部 .py：①语法编译 ②能启动并正常结束。
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-test:
+    name: 冒烟测试（code/ 演示脚本）
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run smoke tests
+        run: python -m unittest discover -s tests -v

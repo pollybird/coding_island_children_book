@@ -1,4 +1,4 @@
-# 第31讲 pygame 实战（下）：键盘控制小球
+# 第32讲 pygame 实战（下）：键盘控制小球
 import pygame
 
 pygame.init()

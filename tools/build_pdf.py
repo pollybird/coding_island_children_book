@@ -15,6 +15,7 @@ Windows 本地未安装 Chromium 时，会自动回退到系统 Microsoft Edge�
 
 import glob
 import html as htmlmod
+import io
 import os
 import re
 import sys
@@ -23,6 +24,7 @@ from pathlib import Path
 
 import markdown
 import pymupdf
+from PIL import Image
 from playwright.sync_api import sync_playwright
 from pygments.formatters import HtmlFormatter
 from pygments.style import Style
@@ -34,13 +36,97 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 TMP = Path(tempfile.gettempdir()) / "coding_island_book_build"
 TMP.mkdir(parents=True, exist_ok=True)
-COVER = ROOT / "配图" / "代码岛封面.png"
+RELEASE_IMG = ROOT / "release" / "images"
 FINAL = ROOT / "release" / "代码岛小学生零基础编程.pdf"
 FINAL.parent.mkdir(parents=True, exist_ok=True)
 
-IMAGE_MAP = {}
+# 图片压缩参数：正文截图多为 1920px，保持原分辨率（在 180mm 页面上仍 >300dpi）；
+# 仅把超过 2000px 的封面/封底等比缩小，再用 WebP 有损编码进一步压缩体积。
+MAX_IMG_DIM = 2000
+WEBP_QUALITY = 82
+
+# 源图（配图目录）的原始路径，键为带扩展名的文件名，供 embed_images 查找。
+SOURCE_IMAGE_MAP = {}
 for _p in glob.glob(str(ROOT / "配图" / "**" / "*.png"), recursive=True):
-    IMAGE_MAP[os.path.basename(_p)] = Path(_p)
+    SOURCE_IMAGE_MAP[os.path.basename(_p)] = Path(_p)
+# 压缩后的 WebP 路径映射，由 compress_images() 填充；键同为原始文件名（xxx.png）。
+IMAGE_MAP = {}
+COVER = ROOT / "配图" / "代码岛封面.png"  # 默认源封面；compress_images() 会换成 webp
+
+
+def _compress_one(src: Path, dst: Path) -> None:
+    """把一张源图等比缩放到 MAX_IMG_DIM 以内并编码为 WebP。"""
+    im = Image.open(src)
+    has_alpha = (im.mode in ("RGBA", "LA", "PA")
+                 or (im.mode == "P" and "transparency" in im.info))
+    im = im.convert("RGBA") if has_alpha else im.convert("RGB")
+    w, h = im.size
+    m = max(w, h)
+    if m > MAX_IMG_DIM:
+        scale = MAX_IMG_DIM / m
+        im = im.resize((max(1, round(w * scale)), max(1, round(h * scale))),
+                       Image.LANCZOS)
+    im.save(dst, "WEBP", quality=WEBP_QUALITY, method=6)
+
+
+def compress_images() -> dict:
+    """把配图目录下的所有图片压缩成 WebP 存到 release/images/，并更新 IMAGE_MAP/COVER。
+
+    增量构建：目标文件存在且不旧于源文件时跳过。返回 {原始文件名: webp 路径}。
+    """
+    RELEASE_IMG.mkdir(parents=True, exist_ok=True)
+    srcs = []
+    for _ext in ("*.png", "*.jpg", "*.jpeg"):
+        srcs.extend(glob.glob(str(ROOT / "配图" / "**" / _ext), recursive=True))
+    for src in srcs:
+        srcp = Path(src)
+        dst = RELEASE_IMG / (srcp.stem + ".webp")
+        if dst.exists() and dst.stat().st_mtime >= srcp.stat().st_mtime:
+            continue
+        try:
+            _compress_one(srcp, dst)
+        except Exception as e:  # 单张失败不中断整体构建
+            print("compress failed:", srcp.name, e)
+
+    global IMAGE_MAP, COVER
+    IMAGE_MAP = {}
+    for name, srcp in SOURCE_IMAGE_MAP.items():
+        webp = RELEASE_IMG / (srcp.stem + ".webp")
+        if webp.exists():
+            IMAGE_MAP[name] = webp
+    cover_webp = RELEASE_IMG / "代码岛封面.webp"
+    if cover_webp.exists():
+        COVER = cover_webp
+    return IMAGE_MAP
+
+
+def _webp_or_src(src: Path) -> Path:
+    """返回压缩后的 webp 路径；若不存在则回退到源图。"""
+    webp = RELEASE_IMG / (src.stem + ".webp")
+    return webp if webp.exists() else src
+
+
+def _pymupdf_image_bytes(path: Path) -> bytes:
+    """给 PyMuPDF insert_image 用的图片字节流。
+
+    PyMuPDF 2.x 不能解码 WebP，所以 webp 先用 PIL 重编码成 JPEG（JPEG 会被
+    PyMuPDF 无损嵌入 PDF，体积最小）；其它格式直接读原始字节。
+    封面/封底/证书均为无透明通道的整页插画，转 JPEG 无质量顾虑。
+    """
+    if path.suffix.lower() != ".webp":
+        return path.read_bytes()
+    im = Image.open(path)
+    if im.mode in ("RGBA", "LA", "PA") or (im.mode == "P" and "transparency" in im.info):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[3])
+        im = bg
+    else:
+        im = im.convert("RGB")
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=85)
+    return buf.getvalue()
+
 
 PAGE_W_MM, PAGE_H_MM = 180, 240
 MARGIN = {"top": "22mm", "bottom": "18mm", "left": "17mm", "right": "17mm"}
@@ -288,6 +374,7 @@ td {
   vertical-align: top;
 }
 tbody tr:nth-child(even) { background: #FDF9EE; }
+tr { page-break-inside: avoid; break-inside: avoid; }
 th:first-child { white-space: nowrap; }
 table code { font-size: 8.4pt; }
 
@@ -316,6 +403,7 @@ figure.book-fig figcaption {
 }
 figure.book-fig figcaption code { font-size: 8.2pt; }
 figure.book-fig.map-fig img { max-width: 75%; }
+figure.book-fig.pair img { max-width: 75%; }
 """
 
 HEADER = """
@@ -431,6 +519,9 @@ def embed_images(md_text):
                 % (cls, path.as_uri(), htmlmod.escape(name), inline_fmt(cap))
             )
         if figs:
+            # 一条图注含多张图时，整体略缩小，避免第二张被挤到下一页而在页尾留下大片空白
+            if len(figs) > 1:
+                figs = [f.replace('class="book-fig', 'class="book-fig pair', 1) for f in figs]
             out.append("")
             out.extend(figs)
             out.append("")
@@ -576,7 +667,7 @@ def launch_browser(p):
             ) from exc
 
 
-def render_pdf(html_text, out_pdf):
+def render_pdf(html_text, out_pdf, fig_caps=None):
     html_path = TMP / "book.html"
     html_path.write_text(html_text, encoding="utf-8")
     uri = html_path.as_uri()
@@ -587,15 +678,19 @@ def render_pdf(html_text, out_pdf):
         page.emulate_media(media="print")
         page.evaluate("async () => { await document.fonts.ready; }")
         page.wait_for_timeout(800)
+        # 按页面剩余空间自适应微缩的大图：fig_caps 为 {图片序号: 最大高度mm}
         page.evaluate(
-            """() => {
-                document.querySelectorAll('pre').forEach(el => {
-                    if (el.getBoundingClientRect().height < 300) el.classList.add('keep');
+            """(caps) => {
+                const figs = [...document.querySelectorAll('figure.book-fig')];
+                figs.forEach((f, i) => {
+                    const mm = caps[String(i)];
+                    if (mm) {
+                        const img = f.querySelector('img');
+                        if (img) { img.style.maxHeight = mm + 'mm'; }
+                    }
                 });
-                document.querySelectorAll('table').forEach(el => {
-                    if (el.getBoundingClientRect().height < 380) el.classList.add('keep');
-                });
-            }"""
+            }""",
+            {str(k): v for k, v in (fig_caps or {}).items()},
         )
         page.pdf(
             path=str(out_pdf),
@@ -650,24 +745,100 @@ def stamp_page_numbers(doc):
                          fontsize=8.2, color=(1, 1, 1))
 
 
+PT_PER_MM = 72 / 25.4
+
+
+def _page_content_bottom(page):
+    """页面正文内容的最低点（排除页眉/页脚），用于估算页底留白。"""
+    bottom = 0.0
+    for b in page.get_text("blocks"):
+        if b[6] != 0:  # 仅文本块
+            continue
+        y0, y1, txt = b[1], b[3], b[4]
+        if y1 < 30 or y0 > 635 or not txt.strip():
+            continue
+        bottom = max(bottom, y1)
+    for im in page.get_images(full=True):
+        for r in page.get_image_rects(im[0]):
+            if r.y0 < 635:
+                bottom = max(bottom, r.y1)
+    return bottom
+
+
+def fit_figures(pdf_path, chapter_starts, fig_caps,
+                usable_bottom, gap_min=110, floor_mm=32, overhead_pt=45):
+    """扫描页底大留白：若是下一张图放不下导致的，就把该图按可用高度记入 fig_caps。
+
+    返回 True 表示 fig_caps 有更新（需要重渲染）。
+    """
+    doc = pymupdf.open(pdf_path)
+    n = doc.page_count
+    img_prefix = [0] * (n + 1)
+    for i in range(n):
+        img_prefix[i + 1] = img_prefix[i] + len(doc[i].get_images(full=True))
+    changed = False
+    for i in range(n):
+        pno = i + 1
+        if pno <= 2 or pno >= n:
+            continue
+        if (pno + 1) in chapter_starts:  # 下一章起点，页尾留白属正常
+            continue
+        gap = usable_bottom - _page_content_bottom(doc[i])
+        if gap < gap_min:
+            continue
+        nxt = doc[i + 1]
+        top_imgs = [r for im in nxt.get_images(full=True)
+                    for r in nxt.get_image_rects(im[0]) if r.y0 < 150]
+        if not top_imgs:  # 不是图片被推走导致的留白
+            continue
+        idx = img_prefix[pno]  # 下页首图的全局序号（与 HTML 中 figure 顺序一致）
+        target_mm = (gap - overhead_pt) / PT_PER_MM  # 预留图注 + 上下边距 + 前一块的段后距
+        cur = fig_caps.get(idx)
+        if cur is not None and target_mm >= cur - 1:
+            target_mm = cur * 0.92  # 已缩过仍被推走，继续按 8% 递减收敛
+        target_mm = round(target_mm, 1)
+        if target_mm < floor_mm:
+            continue
+        if cur is None or target_mm < cur - 1:
+            fig_caps[idx] = target_mm
+            changed = True
+    doc.close()
+    return changed
+
+
 def main():
+    compress_images()
+    print("compressed images:", len(IMAGE_MAP), "->", RELEASE_IMG)
     sections = build_sections()
     print("sections:", len(sections))
-    page_map = None
+    usable_bottom = 630.0
+    fig_caps = {}
     final_body = None
-    for attempt in range(3):
-        html_text = build_html(sections, page_map)
-        pdf_path = TMP / ("body_%d.pdf" % (attempt + 1))
-        print("render pass", attempt + 1)
-        render_pdf(html_text, pdf_path)
-        pages = section_pages(pdf_path, len(sections))
-        new_map = {s["key"]: pages[i] for i, s in enumerate(sections)}
-        print("map sample:", list(new_map.items())[:5])
-        if page_map == new_map:
-            final_body = pdf_path
+    page_map = None
+    chapter_starts = set()
+    for outer in range(5):
+        page_map = None
+        body_pdf = None
+        for attempt in range(4):
+            html_text = build_html(sections, page_map)
+            pdf_path = TMP / ("body_%d_%d.pdf" % (outer + 1, attempt + 1))
+            print("render", outer + 1, "-", attempt + 1)
+            render_pdf(html_text, pdf_path, fig_caps)
+            pages = section_pages(pdf_path, len(sections))
+            chapter_starts = set(pages.values())
+            new_map = {s["key"]: pages[i] for i, s in enumerate(sections)}
+            if page_map == new_map:
+                body_pdf = pdf_path
+                break
+            page_map = new_map
+            body_pdf = pdf_path
+        if body_pdf is None:
+            raise RuntimeError("渲染失败")
+        final_body = body_pdf
+        changed = fit_figures(body_pdf, chapter_starts, fig_caps, usable_bottom)
+        print("figure caps:", dict(fig_caps), "| changed:", changed)
+        if not changed:
             break
-        page_map = new_map
-        final_body = pdf_path
     if final_body is None:
         raise RuntimeError("渲染失败")
 
@@ -677,14 +848,14 @@ def main():
     cover = pymupdf.open()
     pw, ph = PAGE_W_MM / 25.4 * 72, PAGE_H_MM / 25.4 * 72
     cp = cover.new_page(width=pw, height=ph)
-    cp.insert_image(pymupdf.Rect(0, 0, pw, ph), filename=str(COVER))
+    cp.insert_image(pymupdf.Rect(0, 0, pw, ph), stream=_pymupdf_image_bytes(COVER))
 
     out = pymupdf.open()
     out.insert_pdf(cover)
     out.insert_pdf(body)
 
     # 最后一页：横向毕业证书，可沿虚线裁剪
-    CERT = ROOT / "配图" / "毕业证书.png"
+    CERT = _webp_or_src(ROOT / "配图" / "毕业证书.png")
     cert_w, cert_h = 240 / 25.4 * 72, 180 / 25.4 * 72
     cert_page = out.new_page(width=cert_w, height=cert_h)
     img_w = 220 / 25.4 * 72
@@ -692,7 +863,7 @@ def main():
     x0 = (cert_w - img_w) / 2
     y0 = (cert_h - img_h) / 2
     cert_page.insert_image(pymupdf.Rect(x0, y0, x0 + img_w, y0 + img_h),
-                           filename=str(CERT))
+                           stream=_pymupdf_image_bytes(CERT))
     pad = 4 / 25.4 * 72
     cert_page.draw_rect(
         pymupdf.Rect(x0 - pad, y0 - pad, x0 + img_w + pad, y0 + img_h + pad),
@@ -700,9 +871,9 @@ def main():
     cert_page_no = out.page_count
 
     # 封底
-    BACK = ROOT / "配图" / "代码岛封底.png"
+    BACK = _webp_or_src(ROOT / "配图" / "代码岛封底.png")
     back_page = out.new_page(width=pw, height=ph)
-    back_page.insert_image(pymupdf.Rect(0, 0, pw, ph), filename=str(BACK))
+    back_page.insert_image(pymupdf.Rect(0, 0, pw, ph), stream=_pymupdf_image_bytes(BACK))
 
     stamp_page_numbers(out)
     out.set_metadata({

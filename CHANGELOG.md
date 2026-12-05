@@ -1,10 +1,22 @@
 # 更新日志
 
-## [未发布]
+## [3.0.1] - 2026-12-05
+
+### 新增
+
+- 新增 CI 门禁（`.github/workflows/ci.yml`）：推送至 `main` 或提交 PR 时自动运行 `tests/` 冒烟测试，拦截语法错误或无法正常运行的示例代码。
+- `release.yml` 在构建产物前先运行冒烟测试，避免带着有问题的示例代码发布。
+- README 顶部新增「下载成品」区，提供 GitHub、Gitee、GitCode 三平台的 PDF / EPUB 下载链接。
 
 ### 修订
 
+- 修正 `code/` 下 20 个代码文件首行注释的讲号错位：第 16、35 讲拆分重编号后，文件已改名但首行注释仍停留在旧讲号。
 - Release 工作流：附件上传改用 `gh release upload`，把中文书名文件重命名为版本化 ASCII 文件名（`coding_island_children_book_v<tag>.pdf/.epub`），与历史版本命名一致。
+
+### 构建
+
+- 构建产物改用压缩图片：配图统一压缩为 WebP 存放到 `release/images/`，PDF 与 EPUB 体积显著下降（PDF 约 48 MB → 38 MB，EPUB 约 35 MB → 4.4 MB）。
+- `requirements.txt` 声明 `Pillow` 依赖（用于图片压缩）；修复 PyMuPDF 无法解码 WebP 的问题，封面、证书、封底在嵌入前转码为 JPEG。
 
 ## [3.0.0] - 2026-12-04
 
@@ -12,7 +24,7 @@
 
 - 原第16讲拆分为新第16讲“全局变量、函数组合与 lambda”和第17讲“递归”；递归新增老和尚讲故事、故事念珠、调用与返回演示及循环对照。
 - 原第35讲拆分为新第36讲“继承”和第37讲“用类重写接苹果”，先掌握继承，再完成游戏综合重构。
-- 四个拆分讲次（第16、17、36、37讲）均补充独立配套代码、6 道练习及参考答案。
+- 四个拆分讲次均配齐独立配套代码与 6 道练习及参考答案；其中第 16、17 讲各新增 6 道练习，第 36、37 讲由原第 35 讲的练习重组而成，全书练习总数由 225 道增至 237 道。
 - 新增 EPUB 电子书产物：`tools/build_epub.py` 复用 PDF 的章节收集与 Markdown→HTML 逻辑，嵌入正文配图，输出 `release/代码岛小学生零基础编程.epub`。
 - 新增 GitHub Actions Release 工作流（`.github/workflows/release.yml`）：发布 Release 时自动构建 PDF 与 EPUB 并作为附件上传；支持 `workflow_dispatch` 手动触发重建。
 - 新增贡献指南（`CONTRIBUTING.md`）与 Issue / PR 模板，规范协作流程。

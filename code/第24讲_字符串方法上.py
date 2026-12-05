@@ -1,4 +1,4 @@
-# 第23讲 字符串方法（上）
+# 第24讲 字符串方法（上）
 s = "hello python"
 
 print(s.upper())

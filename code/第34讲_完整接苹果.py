@@ -1,4 +1,4 @@
-# 第33讲 完整接苹果：多球、生命值与难度
+# 第34讲 完整接苹果：多球、生命值与难度
 import random
 
 import pygame

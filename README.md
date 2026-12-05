@@ -6,6 +6,16 @@
 
 ![代码岛封面](配图/代码岛封面.png)
 
+## 📥 下载成品
+
+当前版本 **v3.0.1**，三平台同步发布，任选其一下载（无需本地构建）：
+
+- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
+- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
+- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
+
+> 附件文件名为 `coding_island_children_book_<版本号>.pdf/.epub`；新版本发布后请到对应平台的 Releases 页面获取链接。三个平台同步发布，若某个平台的链接暂不可用，可改用其他平台。
+
 ## 在线仓库
 
 - [GitHub](https://github.com/pollybird/coding_island_children_book)
@@ -170,7 +180,7 @@ python code/第40讲_接球闯关版.py
 
 图形程序会打开一个新窗口；包含 `input()` 的程序需要在终端中输入内容。更多运行说明和故障排查见相应讲次与[附录 B](docs/附录B%20常见报错门诊表.md)。
 
-## 构建 PDF
+## 构建 PDF 与 EPUB
 
 排版使用 Playwright 自带的 Chromium，首次构建前安装一次浏览器内核：
 
@@ -183,7 +193,7 @@ python tools/build_epub.py    # 生成 EPUB
 
 Windows 本地未安装 Chromium 时会自动回退到系统 Microsoft Edge。
 
-输出到 `release/代码岛小学生零基础编程.pdf`；`release/` 与 PDF 已列入 `.gitignore`，通过 Release 附件分发。
+输出 `release/` 下的 PDF 与 EPUB（`代码岛小学生零基础编程.pdf` / `代码岛小学生零基础编程.epub`）；`release/` 已列入 `.gitignore`，通过 Release 附件分发。不想本地构建的读者，可直接到本页顶部「📥 下载成品」获取。
 
 代码冒烟测试：
 

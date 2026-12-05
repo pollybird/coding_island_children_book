@@ -1,4 +1,4 @@
-# 第29讲 pygame 登场：打开游戏神殿的大门
+# 第30讲 pygame 登场：打开游戏神殿的大门
 import pygame
 
 pygame.init()

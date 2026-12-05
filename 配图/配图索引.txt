@@ -76,7 +76,7 @@ print放大镜查变量.png          → 第38讲
 四、运行实拍（16张，2026-12-01 真实运行截取）
 --------------------------------------------------
 第0讲_Python官网下载按钮.png    → 第0讲（python.org 下载页）
-第0讲_Windows 安装界面勾选 Add python.exe to PATH.png → 第0讲（Add python.exe to PATH 已勾选）
+第0讲_Windows_安装界面勾选_Add_python.exe_to_PATH.png → 第0讲（Add python.exe to PATH 已勾选）
 第0讲_Thonny界面分区.png        → 第0讲（代码区 / Shell / 助手面板）
 第3讲_print与input运行.png      → 第3讲（控制台完整输出）
 第5讲_type透视结果.png          → 第5讲（type() 结果；原索引误记为第3讲）

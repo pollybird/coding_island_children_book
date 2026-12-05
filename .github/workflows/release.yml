@@ -29,11 +29,12 @@ jobs:
           cache: pip
 
       - name: Install CJK fonts
-        # build_pdf.py 的字体栈含 "Microsoft YaHei"，Ubuntu 上不存在，
-        # 需安装 Noto CJK 让 Chromium/fontconfig 回退，否则中文渲染为豆腐块。
+        # build_pdf.py 的字体栈首选「文泉驿正黑」：它是 TrueType 轮廓，
+        # Chromium 嵌入 PDF 后文字可搜索/可复制；Noto CJK 为 CFF 轮廓，
+        # 部分阅读器无法提取文字。另装彩色 emoji 字体供正文符号回退。
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk
+          sudo apt-get install -y fonts-wqy-zenhei fonts-noto-color-emoji
 
       - name: Install Python dependencies
         run: |

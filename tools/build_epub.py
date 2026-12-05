@@ -30,15 +30,16 @@ sys.stdout.reconfigure(encoding="utf-8")
 FINAL = bb.ROOT / "release" / "代码岛小学生零基础编程.epub"
 FINAL.parent.mkdir(parents=True, exist_ok=True)
 
-# 正文配图在 HTML 里是压缩后的 file:// webp 绝对路径，EPUB 里改成相对路径 images/<文件名>
-IMG_SRC_RE = re.compile(r'src="file://[^"]*/([^"/]+\.webp)"')
+# 正文配图在 HTML 里是压缩后的 file:// 绝对路径（JPEG/PNG），EPUB 里改成相对路径 images/<文件名>
+# 不使用 WebP：EPUB 3.3 才正式支持 WebP，旧版阅读器（如老 Kindle）会显示白图。
+IMG_SRC_RE = re.compile(r'src="file://[^"]*/([^"/]+\.(?:png|jpe?g))"')
 
 # ---- 电子书样式：复用 PDF 的 pygments 配色，再叠加适合阅读器的排版 ----
 EPUB_CSS = bb.PYG_CSS + r"""
 @namespace epub "http://www.idpf.org/2007/ops";
 body {
-  font-family: "Noto Serif CJK SC", "Songti SC", "Source Han Serif SC",
-               "Microsoft YaHei", serif;
+  font-family: "WenQuanYi Zen Hei", "Noto Serif CJK SC", "Songti SC",
+               "Source Han Serif SC", "Microsoft YaHei", serif;
   font-size: 1em;
   line-height: 1.85;
   color: #2A3B42;
@@ -73,12 +74,12 @@ blockquote {
   border-radius: 0 6px 6px 0; color: #31525E;
 }
 code {
-  font-family: "Consolas", "Courier New", monospace;
+  font-family: "Consolas", "Courier New", "WenQuanYi Zen Hei", monospace;
   font-size: 0.85em; background: #FFF1C9; color: #B34A2C;
   padding: 0 0.2em; border-radius: 3px;
 }
 pre {
-  font-family: "Consolas", "Courier New", monospace;
+  font-family: "Consolas", "Courier New", "WenQuanYi Zen Hei", monospace;
   font-size: 0.82em; line-height: 1.55; color: #33505A;
   background: #F2F8FA; border-left: 4px solid #8FC7DB;
   border-radius: 6px; padding: 0.6em 0.8em;
@@ -147,7 +148,7 @@ def main():
 
     # 封面：注册封面图（带元数据），并生成封面页放在书脊最前
     cover_bytes = bb.COVER.read_bytes()
-    book.set_cover("cover.webp", cover_bytes, create_page=True)
+    book.set_cover("cover" + bb.COVER.suffix.lower(), cover_bytes, create_page=True)
 
     # 样式
     css = epub.EpubItem(uid="book-css", file_name="style.css",
@@ -165,14 +166,15 @@ def main():
     missing = []
     embedded = 0
     for idx, name in enumerate(sorted(used_images)):
-        # name 已被 rewrite_images 还原成 xxx.webp，直接从 release/images 读取
+        # name 已被 rewrite_images 还原成 xxx.jpg/png，直接从 release/images 读取
         path = bb.RELEASE_IMG / name
         if not path.exists():
             missing.append(name)
             continue
         # uid 用序号，避免文件名里的空格/中文造成非法 XML ID；file_name 保留原名
+        media_type = "image/png" if name.lower().endswith(".png") else "image/jpeg"
         item = epub.EpubItem(uid="img-%03d" % idx, file_name="images/%s" % name,
-                             media_type="image/webp", content=path.read_bytes())
+                             media_type=media_type, content=path.read_bytes())
         book.add_item(item)
         embedded += 1
     if missing:

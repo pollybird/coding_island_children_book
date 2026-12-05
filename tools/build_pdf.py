@@ -15,7 +15,6 @@ Windows 本地未安装 Chromium 时，会自动回退到系统 Microsoft Edge�
 
 import glob
 import html as htmlmod
-import io
 import os
 import re
 import sys
@@ -41,46 +40,62 @@ FINAL = ROOT / "release" / "代码岛小学生零基础编程.pdf"
 FINAL.parent.mkdir(parents=True, exist_ok=True)
 
 # 图片压缩参数：正文截图多为 1920px，保持原分辨率（在 180mm 页面上仍 >300dpi）；
-# 仅把超过 2000px 的封面/封底等比缩小，再用 WebP 有损编码进一步压缩体积。
+# 仅把超过 2000px 的封面/封底等比缩小，再用 JPEG 有损编码压缩体积。
+# 不使用 WebP：EPUB 3.3 才正式支持 WebP，旧版阅读器（如老 Kindle）会显示白图。
 MAX_IMG_DIM = 2000
-WEBP_QUALITY = 82
+JPEG_QUALITY = 85
 
 # 源图（配图目录）的原始路径，键为带扩展名的文件名，供 embed_images 查找。
 SOURCE_IMAGE_MAP = {}
 for _p in glob.glob(str(ROOT / "配图" / "**" / "*.png"), recursive=True):
     SOURCE_IMAGE_MAP[os.path.basename(_p)] = Path(_p)
-# 压缩后的 WebP 路径映射，由 compress_images() 填充；键同为原始文件名（xxx.png）。
+# 压缩后的图片路径映射，由 compress_images() 填充；键同为原始文件名（xxx.png）。
 IMAGE_MAP = {}
-COVER = ROOT / "配图" / "代码岛封面.png"  # 默认源封面；compress_images() 会换成 webp
+COVER = ROOT / "配图" / "代码岛封面.png"  # 默认源封面；compress_images() 会换成压缩图
+
+
+def _has_alpha(im: Image.Image) -> bool:
+    return (im.mode in ("RGBA", "LA", "PA")
+            or (im.mode == "P" and "transparency" in im.info))
 
 
 def _compress_one(src: Path, dst: Path) -> None:
-    """把一张源图等比缩放到 MAX_IMG_DIM 以内并编码为 WebP。"""
+    """把一张源图等比缩放到 MAX_IMG_DIM 以内：无透明存 JPEG，有透明存 PNG。"""
     im = Image.open(src)
-    has_alpha = (im.mode in ("RGBA", "LA", "PA")
-                 or (im.mode == "P" and "transparency" in im.info))
-    im = im.convert("RGBA") if has_alpha else im.convert("RGB")
+    alpha = _has_alpha(im)
+    im = im.convert("RGBA") if alpha else im.convert("RGB")
     w, h = im.size
     m = max(w, h)
     if m > MAX_IMG_DIM:
         scale = MAX_IMG_DIM / m
         im = im.resize((max(1, round(w * scale)), max(1, round(h * scale))),
                        Image.LANCZOS)
-    im.save(dst, "WEBP", quality=WEBP_QUALITY, method=6)
+    if alpha:
+        im.save(dst, "PNG", optimize=True)
+    else:
+        im.save(dst, "JPEG", quality=JPEG_QUALITY, optimize=True)
 
 
 def compress_images() -> dict:
-    """把配图目录下的所有图片压缩成 WebP 存到 release/images/，并更新 IMAGE_MAP/COVER。
+    """把配图目录下的图片压缩到 release/images/，并更新 IMAGE_MAP/COVER。
 
-    增量构建：目标文件存在且不旧于源文件时跳过。返回 {原始文件名: webp 路径}。
+    无透明的图存 JPEG，有透明的存 PNG（不使用 WebP，兼容旧版 EPUB 阅读器）。
+    增量构建：目标文件存在且不旧于源文件时跳过。返回 {原始文件名: 压缩图路径}。
     """
     RELEASE_IMG.mkdir(parents=True, exist_ok=True)
+    for stale in RELEASE_IMG.glob("*.webp"):  # 清理旧版 WebP 产物
+        stale.unlink(missing_ok=True)
     srcs = []
     for _ext in ("*.png", "*.jpg", "*.jpeg"):
         srcs.extend(glob.glob(str(ROOT / "配图" / "**" / _ext), recursive=True))
+
+    compressed = {}
     for src in srcs:
         srcp = Path(src)
-        dst = RELEASE_IMG / (srcp.stem + ".webp")
+        with Image.open(srcp) as im:
+            alpha = _has_alpha(im)
+        dst = RELEASE_IMG / (srcp.stem + (".png" if alpha else ".jpg"))
+        compressed[srcp.name] = dst
         if dst.exists() and dst.stat().st_mtime >= srcp.stat().st_mtime:
             continue
         try:
@@ -89,43 +104,25 @@ def compress_images() -> dict:
             print("compress failed:", srcp.name, e)
 
     global IMAGE_MAP, COVER
-    IMAGE_MAP = {}
-    for name, srcp in SOURCE_IMAGE_MAP.items():
-        webp = RELEASE_IMG / (srcp.stem + ".webp")
-        if webp.exists():
-            IMAGE_MAP[name] = webp
-    cover_webp = RELEASE_IMG / "代码岛封面.webp"
-    if cover_webp.exists():
-        COVER = cover_webp
+    IMAGE_MAP = {name: dst for name, dst in compressed.items() if dst.exists()}
+    cover = IMAGE_MAP.get("代码岛封面.png")
+    if cover is not None:
+        COVER = cover
     return IMAGE_MAP
 
 
-def _webp_or_src(src: Path) -> Path:
-    """返回压缩后的 webp 路径；若不存在则回退到源图。"""
-    webp = RELEASE_IMG / (src.stem + ".webp")
-    return webp if webp.exists() else src
+def _compressed_or_src(src: Path) -> Path:
+    """返回压缩后的图片路径（jpg/png）；若不存在则回退到源图。"""
+    for ext in (".jpg", ".png"):
+        cand = RELEASE_IMG / (src.stem + ext)
+        if cand.exists():
+            return cand
+    return src
 
 
 def _pymupdf_image_bytes(path: Path) -> bytes:
-    """给 PyMuPDF insert_image 用的图片字节流。
-
-    PyMuPDF 2.x 不能解码 WebP，所以 webp 先用 PIL 重编码成 JPEG（JPEG 会被
-    PyMuPDF 无损嵌入 PDF，体积最小）；其它格式直接读原始字节。
-    封面/封底/证书均为无透明通道的整页插画，转 JPEG 无质量顾虑。
-    """
-    if path.suffix.lower() != ".webp":
-        return path.read_bytes()
-    im = Image.open(path)
-    if im.mode in ("RGBA", "LA", "PA") or (im.mode == "P" and "transparency" in im.info):
-        im = im.convert("RGBA")
-        bg = Image.new("RGB", im.size, (255, 255, 255))
-        bg.paste(im, mask=im.split()[3])
-        im = bg
-    else:
-        im = im.convert("RGB")
-    buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=85)
-    return buf.getvalue()
+    """PyMuPDF 可直接嵌入 JPEG/PNG，读取原始字节即可。"""
+    return path.read_bytes()
 
 
 PAGE_W_MM, PAGE_H_MM = 180, 240
@@ -173,7 +170,7 @@ CSS = r"""
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #FFFFFF; }
 body {
-  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-family: "WenQuanYi Zen Hei", "Microsoft YaHei", "Segoe UI", sans-serif;
   font-size: 10.5pt;
   line-height: 1.85;
   color: #2A3B42;
@@ -310,7 +307,7 @@ blockquote p:last-child { margin-bottom: 0; }
 
 /* 代码 */
 code {
-  font-family: "Consolas", "Microsoft YaHei", monospace;
+  font-family: "Consolas", "DejaVu Sans Mono", "WenQuanYi Zen Hei", "Microsoft YaHei", monospace;
   font-size: 9.2pt;
   background: #FFF1C9;
   color: #B34A2C;
@@ -319,7 +316,7 @@ code {
   overflow-wrap: anywhere;
 }
 pre {
-  font-family: "Consolas", "Microsoft YaHei", monospace;
+  font-family: "Consolas", "DejaVu Sans Mono", "WenQuanYi Zen Hei", "Microsoft YaHei", monospace;
   font-size: 9pt;
   line-height: 1.55;
   color: #33505A;
@@ -407,7 +404,7 @@ figure.book-fig.pair img { max-width: 75%; }
 """
 
 HEADER = """
-<div style="width:100%; padding:0 17mm; font-family:'Microsoft YaHei',sans-serif; font-size:7.5pt; color:#B7AA93; display:flex; justify-content:space-between;">
+<div style="width:100%; padding:0 17mm; font-family:'WenQuanYi Zen Hei','Microsoft YaHei',sans-serif; font-size:7.5pt; color:#B7AA93; display:flex; justify-content:space-between;">
   <span>代码岛小学生零基础编程</span><span>凤城老人 著</span>
 </div>
 """
@@ -855,7 +852,7 @@ def main():
     out.insert_pdf(body)
 
     # 最后一页：横向毕业证书，可沿虚线裁剪
-    CERT = _webp_or_src(ROOT / "配图" / "毕业证书.png")
+    CERT = _compressed_or_src(ROOT / "配图" / "毕业证书.png")
     cert_w, cert_h = 240 / 25.4 * 72, 180 / 25.4 * 72
     cert_page = out.new_page(width=cert_w, height=cert_h)
     img_w = 220 / 25.4 * 72
@@ -871,7 +868,7 @@ def main():
     cert_page_no = out.page_count
 
     # 封底
-    BACK = _webp_or_src(ROOT / "配图" / "代码岛封底.png")
+    BACK = _compressed_or_src(ROOT / "配图" / "代码岛封底.png")
     back_page = out.new_page(width=pw, height=ph)
     back_page.insert_image(pymupdf.Rect(0, 0, pw, ph), stream=_pymupdf_image_bytes(BACK))
 

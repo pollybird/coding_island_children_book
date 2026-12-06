@@ -1,6 +1,6 @@
 # 代码岛：小学生零基础编程
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.zh)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.zh) [![License: BSD 2-Clause](https://img.shields.io/badge/License-BSD%202--Clause-blue.svg)](LICENSE-CODE)
 
 一本面向 **8—12 岁零基础小学生**的 Python 编程冒险书。孩子将和主角「小码」、机器人伙伴「Py」一起登上代码岛，从第一行 `print()` 出发，逐步学会分支、循环、函数、数据结构、类与异常处理，最终完成一个真正能玩的 pygame 小游戏。
 
@@ -143,7 +143,8 @@ coding_island_children_book/
 ├── tools/      # PDF 构建脚本
 ├── tests/      # code/ 演示脚本冒烟测试
 ├── requirements.txt # 构建与测试依赖
-├── LICENSE     # CC BY 4.0 许可证全文
+├── LICENSE     # 书籍内容许可：CC BY 4.0 全文
+├── LICENSE-CODE # 程序代码许可：BSD 2-Clause 全文
 └── README.md   # 本书介绍与导航
 ```
 
@@ -217,10 +218,22 @@ python tests/test_demo_smoke.py
 
 **代码岛小学生零基础编程** © 2026 **凤城老人**。
 
-本作品采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权。您可以自由地共享和改编本作品，包括用于商业用途，但必须：
+本书采用分范围的许可方式：书籍内容与程序代码分别适用不同的开源许可。
+
+### 书籍内容：CC BY 4.0
+
+适用范围：`docs/` 下的正文、`配图/` 下的插图、由本书构建的 PDF 与 EPUB 成品、README 等文字说明；`docs/` 中随文展示的代码片段视同书籍内容。
+
+采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权。您可以自由地共享和改编本作品，包括用于商业用途，但必须：
 
 1. 给出适当署名，保留“代码岛小学生零基础编程 · 凤城老人”的作者信息；
 2. 提供指向 CC BY 4.0 协议的链接；
 3. 说明是否对原作品作了修改。
 
 完整法律文本见 [`LICENSE`](LICENSE)。
+
+### 程序代码：BSD 2-Clause
+
+适用范围：`code/`、`tools/`、`tests/`、`.github/` 等目录下的源代码。
+
+采用 [BSD 2-Clause 简化许可协议](https://opensource.org/license/bsd-2-clause) 授权：允许自由使用、修改、再分发（含商业用途），但须保留版权声明与免责声明。完整文本见 [`LICENSE-CODE`](LICENSE-CODE)。

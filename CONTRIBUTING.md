@@ -68,4 +68,4 @@ python tools/build_epub.py    # 生成 EPUB
 
 ## 许可
 
-本书采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh) 许可。提交贡献即表示你同意以相同许可发布你的贡献，并确认你拥有相应内容的权利。
+本书采用分范围许可：书籍内容（`docs/`、`配图/` 等）采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh)，程序代码（`code/`、`tools/`、`tests/` 等）采用 [BSD 2-Clause](LICENSE-CODE)。提交贡献即表示你同意以对应范围的许可发布你的贡献，并确认你拥有相应内容的权利。

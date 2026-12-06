@@ -1,16 +1,22 @@
 代码岛小学生零基础编程
 Copyright (c) 2026 凤城老人
 
-本作品采用知识共享署名 4.0 国际许可协议（Creative Commons
-Attribution 4.0 International，简称 CC BY 4.0）授权。
+【许可范围】
+
+- 书籍内容：docs/ 下的正文、配图/ 下的插图、由本书构建的 PDF 与 EPUB 成品、
+  README 等文字说明，均采用知识共享署名 4.0 国际许可协议（Creative Commons
+  Attribution 4.0 International，简称 CC BY 4.0）授权，全文见本文件下半部分。
+- 程序代码：code/、tools/、tests/、.github/ 等目录下的源代码，采用 BSD 2-Clause
+  简化许可协议（BSD 2-Clause "Simplified" License）授权，全文见 LICENSE-CODE。
+- docs/ 中随文展示的代码片段属于书籍内容的一部分，随书籍采用 CC BY 4.0。
+
+以下为书籍内容所适用的 CC BY 4.0 国际许可协议说明与完整法律文本。
 
 您可以自由地共享和改编本作品，包括商业用途，但必须给出适当的署名、
 提供指向本协议的链接，并说明是否作了修改。
 
 协议中文说明：https://creativecommons.org/licenses/by/4.0/deed.zh
 协议全文：https://creativecommons.org/licenses/by/4.0/legalcode
-
-以下为 CC BY 4.0 国际许可协议的完整法律文本（英文为权威版本）。
 
 =======================================================================
 

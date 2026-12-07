@@ -25,7 +25,6 @@
 
 ### 修订
 
-- 构建产物不再使用 WebP：改为无透明图存 JPEG、有透明图存 PNG（仍先按 2000px 上限缩放），兼容不支持 WebP 的旧版 EPUB 阅读器（如老 Kindle）。EPUB 体积仍由约 35 MB 降至约 9 MB。
 - 重命名配图 `第0讲_Windows 安装界面勾选 Add python.exe to PATH.png`，将文件名中的空格改为下划线，修复部分设备读取 EPUB 时该图无法显示的问题。
 - CI 构建 PDF 改用 TrueType 轮廓的文泉驿正黑（`fonts-wqy-zenhei`）替代 CFF 轮廓的 Noto CJK，修复 PDF 文字无法搜索/复制的问题。
 - 附录 A 坐标词条拆分为「turtle：画布中心原点，y 向上」与「pygame：窗口左上角原点，y 向下」，消除与第 9、10、30 讲的冲突。
@@ -37,8 +36,8 @@
 
 ### 构建
 
-- 构建产物改用压缩图片：配图统一压缩为 WebP 存放到 `release/images/`，PDF 与 EPUB 体积显著下降（PDF 约 48 MB → 38 MB，EPUB 约 35 MB → 4.4 MB）。
-- `requirements.txt` 声明 `Pillow` 依赖（用于图片压缩）；修复 PyMuPDF 无法解码 WebP 的问题，封面、证书、封底在嵌入前转码为 JPEG。
+- 构建产物改用压缩图片：配图按 2000px 上限等比缩放，无透明图存 JPEG、有透明图存 PNG，统一存放到 `release/images/`；PDF 约 48 MB → 12 MB，EPUB 约 35 MB → 8.2 MB。
+- `requirements.txt` 声明 `Pillow` 依赖（用于图片压缩与缩放）。
 
 ## [3.0.0] - 2026-12-04
 

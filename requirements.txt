@@ -4,7 +4,7 @@ pymupdf>=1.24
 playwright>=1.40
 pygments>=2.17
 ebooklib>=0.18
-Pillow>=10.0  # 构建时把配图压缩为 WebP（tools/build_pdf.compress_images）
+Pillow>=10.0  # 构建时压缩配图：等比缩放后存 JPEG/PNG（tools/build_pdf.compress_images）
 
 # 第29讲起的 pygame 演示与 tests/test_demo_smoke.py
 pygame==2.6.1

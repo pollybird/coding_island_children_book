@@ -10,11 +10,11 @@
 
 ## 📥 下载成品
 
-当前版本 **v3.0.1**，三平台同步发布，任选其一下载（无需本地构建）：
+当前版本 **v3.0.2**，三平台同步发布，任选其一下载（无需本地构建）：
 
-- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
-- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
-- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.1/coding_island_children_book_v3.0.1.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
+- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
+- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
+- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
 
 > 附件文件名为 `coding_island_children_book_<版本号>.pdf/.epub`；新版本发布后请到对应平台的 Releases 页面获取链接。三个平台同步发布，若某个平台的链接暂不可用，可改用其他平台。
 
@@ -91,7 +91,7 @@
 
 ### 第四篇：让程序记住一大串东西
 
-- [第 15 讲：函数基础——把一段代码录成一张技能卡](docs/第15讲%20函数基础%20把一段代码录成一张技能卡.md)
+- [第 15 讲：函数基础——把一段代码做成一台榨汁机](docs/第15讲%20函数基础%20把一段代码做成一台榨汁机.md)
 - [第 16 讲：函数进阶（上）——全局变量、函数组合与 lambda](docs/第16讲%20函数进阶（上）%20全局变量、函数组合与lambda.md)
 - [第 17 讲：函数进阶（下）——递归与会自己叫自己的函数](docs/第17讲%20函数进阶（下）%20递归与会自己叫自己的函数.md)
 - [第 18 讲：列表入门——一串从 0 开始编号的火车车厢](docs/第18讲%20列表入门%20一串从0开始编号的火车车厢.md)
@@ -147,6 +147,54 @@ coding_island_children_book/
 ├── LICENSE-CODE # 程序代码许可：BSD 2-Clause 全文
 └── README.md   # 本书介绍与导航
 ```
+
+## 讲次与配套代码对照
+
+正文每讲标题下都有「配套文件」一行，与本表一致。找不到文件时，按讲次查这里。第 39 讲是毕业设计，任务在纸上完成，不提供配套代码。
+
+| 讲次 | 配套代码 |
+| --- | --- |
+| 第0讲 | `code/第0到2讲_代码验证.py` |
+| 第1讲 | `code/第0到2讲_代码验证.py` |
+| 第2讲 | `code/第0到2讲_代码验证.py`、`code/第2讲_缩进演示.py` |
+| 第3讲 | `code/第3讲_输出输入.py` |
+| 第4讲 | `code/第4讲_变量.py` |
+| 第5讲 | `code/第5讲_数据类型.py` |
+| 第6讲 | `code/第6讲_算术运算符.py` |
+| 第7讲 | `code/第7讲_比较与逻辑.py` |
+| 第8讲 | `code/第8讲_顺序结构.py` |
+| 第9讲 | `code/第9讲_海龟绘图_上.py` |
+| 第10讲 | `code/第10讲_海龟绘图_下.py` |
+| 第11讲 | `code/第11讲_if分支.py` |
+| 第12讲 | `code/第12讲_elif与else.py` |
+| 第13讲 | `code/第13讲_for循环.py`（辅助校验：`code/第13讲_turtle语法校验.py`） |
+| 第14讲 | `code/第14讲_while循环.py` |
+| 第15讲 | `code/第15讲_函数基础.py` |
+| 第16讲 | `code/第16讲_全局变量与lambda.py` |
+| 第17讲 | `code/第17讲_递归.py` |
+| 第18讲 | `code/第18讲_列表入门.py` |
+| 第19讲 | `code/第19讲_列表方法.py` |
+| 第20讲 | `code/第20讲_切片与嵌套.py` |
+| 第21讲 | `code/第21讲_别名与抽号机.py` |
+| 第22讲 | `code/第22讲_元组.py` |
+| 第23讲 | `code/第23讲_字符串基础.py` |
+| 第24讲 | `code/第24讲_字符串方法上.py` |
+| 第25讲 | `code/第25讲_字符串方法下.py` |
+| 第26讲 | `code/第26讲_字典基础.py` |
+| 第27讲 | `code/第27讲_字典进阶.py` |
+| 第28讲 | `code/第28讲_集合.py` |
+| 第29讲 | `code/第29讲_阶段项目.py` |
+| 第30讲 | `code/第30讲_pygame登场.py` |
+| 第31讲 | `code/第31讲_会动的小球.py` |
+| 第32讲 | `code/第32讲_键盘控制小球.py` |
+| 第33讲 | `code/第33讲_接住一个球.py` |
+| 第34讲 | `code/第34讲_完整接苹果.py` |
+| 第35讲 | `code/第35讲_类与对象.py` |
+| 第36讲 | `code/第36讲_继承.py` |
+| 第37讲 | `code/第37讲_类版接苹果.py` |
+| 第38讲 | `code/第38讲_异常处理.py` |
+| 第39讲 | 无（毕业设计在纸上完成） |
+| 第40讲 | `code/第40讲_接球闯关版.py` |
 
 ## 开始阅读与运行
 

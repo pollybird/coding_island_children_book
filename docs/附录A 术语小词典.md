@@ -31,6 +31,7 @@
 | " " | 字符串 | string / str | 一串字符，必须带引号 | `"小码"` |
 | ◐ | 布尔 | boolean / bool | 只有真和假两个答案 | `True`、`False` |
 | ⇄ | 类型转换 | type conversion | 把一种类型换成另一种 | `int("5")` |
+| ∅ | None | None | 表示"什么都没有"的空值 | `x = None` |
 
 ## 三、运算与逻辑
 
@@ -64,11 +65,12 @@
 
 | 图标 | 中文 | English | 孩子话 | 小例子 |
 | --- | --- | --- | --- | --- |
-| ƒ | 函数 | function | 把一段代码录成技能卡 | `def greet():` |
-| def | 定义 | define | 造一张技能卡 | `def add(a, b):` |
-| ( ) | 调用 | call | 使用这张技能卡 | `add(2, 3)` |
-| (x) | 参数 | parameter | 技能卡收进来的材料 | `def add(a, b)` 里的 a、b |
-| ← | 返回值 | return value | 技能卡交回来的结果 | `return a + b` |
+| ƒ | 函数 | function | 把一段代码做成榨汁机 | `def greet():` |
+| def | 定义 | define | 造一台榨汁机 | `def add(a, b):` |
+| ( ) | 调用 | call | 开动这台榨汁机 | `add(2, 3)` |
+| (x) | 参数 | parameter | 榨汁机收进来的材料 | `def add(a, b)` 里的 a、b |
+| =x | 默认参数 | default argument | 参数没传时用的备用值 | `def greet(name="朋友"):` |
+| ← | 返回值 | return value | 榨汁机交回来的结果 | `return a + b` |
 | { } | 局部变量 | local variable | 只在函数内部活着的小盒子 | 函数里的 `temp` |
 | ↑ | 全局变量 | global variable | 函数外面的大盒子 | 模块顶部的 `score` |
 | ↻ | 递归 | recursion | 函数自己调用自己 | 阶乘、倒计时 |
@@ -79,6 +81,7 @@
 | --- | --- | --- | --- | --- |
 | [ ] | 列表 | list | 一排有编号的格子 | `[1, 2, 3]` |
 | 0 | 元素 | element | 列表里的一个东西 | `[1, 2, 3]` 里的 2 |
+| len | 长度 | length | 数一数容器里有多少个 | `len([1, 2, 3])` 得 `3` |
 | # | 下标 | index | 元素的位置编号，从 0 开始 | `a[0]` |
 | [a:b] | 切片 | slice | 一次取走一段 | `a[1:4]` |
 | + | 列表方法 | list method | 列表会做的动作 | `append`、`sort` |
@@ -135,8 +138,10 @@
 | init | `__init__` | initializer | 对象的出厂设置 | `def __init__(self, x):` |
 | self | self | self | 当前这个对象自己 | `self.x = x` |
 | ↑ | 继承 | inheritance | 从父类那里得到属性和方法 | `class GoldenApple(Apple):` |
+| is-a | is-a | is-a | 子类"是一种"父类 | 金苹果 is-a 苹果 |
 | 父/子 | 父类 / 子类 | parent / child class | 被继承的类 / 继承出来的类 | `Apple` / `GoldenApple` |
 | override | 覆盖 | override | 子类重新定义父类的方法 | 重写 `draw` |
+| ♻ | 重构 | refactor | 功能不变，把代码整理得更好读 | 用类重写《接苹果》 |
 | super | super | super | 请父类先做出厂设置 | `super().__init__(x, y)` |
 
 ## 十、异常与调试

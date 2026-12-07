@@ -43,7 +43,7 @@ keys = pygame.key.get_pressed()
 keys[pygame.K_LEFT]
 ```
 
-按着是 `True`，没按是 `False`。这和 7 的布尔值、11 讲的 `if` 正好接上。
+按着是 `True`，没按是 `False`。这和第7讲的布尔值、第11讲的 `if` 正好接上。
 
 ## 第一步：用方向键改坐标
 

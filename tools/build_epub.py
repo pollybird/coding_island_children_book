@@ -34,17 +34,45 @@ FINAL.parent.mkdir(parents=True, exist_ok=True)
 # 不使用 WebP：EPUB 3.3 才正式支持 WebP，旧版阅读器（如老 Kindle）会显示白图。
 IMG_SRC_RE = re.compile(r'src="file://[^"]*/([^"/]+\.(?:png|jpe?g))"')
 
+# 随仓库分发的字体子集（与 PDF 共用）：标题思源黑体、正文思源宋体、代码 Ubuntu Mono。
+FONT_FILES = [
+    "NotoSerifSC-Regular.ttf", "NotoSerifSC-Bold.ttf",
+    "NotoSansSC-Regular.ttf", "NotoSansSC-Bold.ttf",
+    "UbuntuMono-Regular.ttf", "UbuntuMono-Bold.ttf",
+]
+FONT_LICENSES = [
+    "LICENSE-NotoSansSC.txt", "LICENSE-NotoSerifSC.txt", "LICENSE-UbuntuMono.txt",
+]
+
+EPUB_FONT_CSS = "\n".join(
+    '@font-face{font-family:"%s";src:url("fonts/%s") format("truetype");'
+    "font-weight:%d;font-style:normal;}"
+    % (family, filename, weight)
+    for family, weight, filename in [
+        ("Book Serif", 400, "NotoSerifSC-Regular.ttf"),
+        ("Book Serif", 700, "NotoSerifSC-Bold.ttf"),
+        ("Book Sans", 400, "NotoSansSC-Regular.ttf"),
+        ("Book Sans", 700, "NotoSansSC-Bold.ttf"),
+        ("Book Mono", 400, "UbuntuMono-Regular.ttf"),
+        ("Book Mono", 700, "UbuntuMono-Bold.ttf"),
+    ]
+)
+
 # ---- 电子书样式：复用 PDF 的 pygments 配色，再叠加适合阅读器的排版 ----
-EPUB_CSS = bb.PYG_CSS + r"""
-@namespace epub "http://www.idpf.org/2007/ops";
+# @namespace 必须排在其他样式规则之前
+EPUB_CSS = ('@namespace epub "http://www.idpf.org/2007/ops";\n'
+            + bb.PYG_CSS + "\n" + EPUB_FONT_CSS + r"""
 body {
-  font-family: "WenQuanYi Zen Hei", "Noto Serif CJK SC", "Songti SC",
-               "Source Han Serif SC", "Microsoft YaHei", serif;
+  font-family: "Book Serif", "Noto Serif SC", "Source Han Serif SC",
+               "Songti SC", serif;
   font-size: 1em;
   line-height: 1.85;
   color: #2A3B42;
   -webkit-hyphens: none;
   adobe-hyphenate: none;
+}
+h1.ch-title, h2, h3, .ch-badge, .answer-label {
+  font-family: "Book Sans", "Noto Sans SC", "Source Han Sans SC", sans-serif;
 }
 h1.ch-title {
   font-size: 1.6em;
@@ -68,18 +96,20 @@ h2 { font-size: 1.25em; color: #D9633F; border-left: 4px solid #FFD84D;
      padding-left: 0.5em; page-break-after: avoid; }
 h3 { font-size: 1.1em; color: #237A67; page-break-after: avoid; }
 p { margin: 0 0 0.6em; text-align: justify; }
+.xu-body p { text-indent: 2em; }
+.xu-body p:last-child { text-align: right; text-indent: 0; }
 blockquote {
   margin: 0.6em 0; padding: 0.5em 0.8em;
   background: #EFF8FC; border-left: 4px solid #6EC1E4;
   border-radius: 0 6px 6px 0; color: #31525E;
 }
 code {
-  font-family: "Consolas", "Courier New", "WenQuanYi Zen Hei", monospace;
+  font-family: "Book Mono", "Ubuntu Mono", "Book Sans", "Noto Sans SC", monospace;
   font-size: 0.85em; background: #FFF1C9; color: #B34A2C;
   padding: 0 0.2em; border-radius: 3px;
 }
 pre {
-  font-family: "Consolas", "Courier New", "WenQuanYi Zen Hei", monospace;
+  font-family: "Book Mono", "Ubuntu Mono", "Book Sans", "Noto Sans SC", monospace;
   font-size: 0.82em; line-height: 1.55; color: #33505A;
   background: #F2F8FA; border-left: 4px solid #8FC7DB;
   border-radius: 6px; padding: 0.6em 0.8em;
@@ -106,7 +136,7 @@ figure.book-fig figcaption { font-size: 0.78em; color: #7C8A8E;
                 border-radius: 999px; margin-bottom: 0.4em; }
 .cover-page { text-align: center; }
 .cover-page img { max-width: 100%; }
-"""
+""")
 
 
 def rewrite_images(html_text):
@@ -155,6 +185,20 @@ def main():
                         media_type="text/css", content=EPUB_CSS.encode("utf-8"))
     book.add_item(css)
 
+    # 字体与许可证一并打包，阅读器可按 CSS 使用内嵌字体
+    for idx, name in enumerate(FONT_FILES):
+        book.add_item(epub.EpubItem(
+            uid="font-%02d" % idx, file_name="fonts/%s" % name,
+            media_type="font/ttf",
+            content=(bb.FONT_DIR / name).read_bytes(),
+        ))
+    for idx, name in enumerate(FONT_LICENSES):
+        book.add_item(epub.EpubItem(
+            uid="font-license-%02d" % idx, file_name="fonts/%s" % name,
+            media_type="text/plain",
+            content=(bb.FONT_DIR / name).read_bytes(),
+        ))
+
     # 先扫描所有章节引用到的配图，统一加入 EPUB
     used_images = set()
     bodies = {}
@@ -185,6 +229,8 @@ def main():
     chapters = []  # list of (sec, EpubHtml)
     for sec in sections:
         body = bodies[sec["key"]]
+        if sec["kind"] == "xu":
+            body = '<div class="xu-body">%s</div>' % body
         if not body.strip():
             body = "<p>（本章节暂无内容）</p>"
         ch = epub.EpubHtml(title=sec["toc_title"],

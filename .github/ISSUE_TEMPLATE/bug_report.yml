@@ -25,7 +25,7 @@ body:
     id: location
     attributes:
       label: 涉及讲次或文件
-      description: 例如「第 30 讲」或「docs/参考答案.md」
+      description: 例如"第 30 讲"或"docs/参考答案.md"
       placeholder: 第 30 讲
     validations:
       required: true

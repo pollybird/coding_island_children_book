@@ -2,19 +2,19 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.zh) [![License: BSD 2-Clause](https://img.shields.io/badge/License-BSD%202--Clause-blue.svg)](LICENSE-CODE)
 
-一本面向 **8—12 岁零基础小学生**的 Python 编程冒险书。孩子将和主角「小码」、机器人伙伴「Py」一起登上代码岛，从第一行 `print()` 出发，逐步学会分支、循环、函数、数据结构、类与异常处理，最终完成一个真正能玩的 pygame 小游戏。
+一本面向 **8—12 岁零基础小学生**的 Python 编程冒险书。孩子将和主角"小码"、机器人伙伴"Py"一起登上代码岛，从第一行 `print()` 出发，逐步学会分支、循环、函数、数据结构、类与异常处理，最终完成一个真正能玩的 pygame 小游戏。
 
-> ⚠️ **注意**：本书是**纯 Python 文本代码**的编程教程，与所有同名/近名的图形化平台、App、下载站（如「编程猫代码岛」「Code Island: Kids Coding」「幻想编程岛」等）**无任何关联**，请勿混淆。
+> ⚠️ **注意**：本书是**纯 Python 文本代码**的编程教程，与所有同名/近名的图形化平台、App、下载站（如"编程猫代码岛""Code Island: Kids Coding""幻想编程岛"等）**无任何关联**，请勿混淆。
 
 ![代码岛封面](配图/代码岛封面.png)
 
 ## 📥 下载成品
 
-当前可下载版本 **v3.0.2**，三平台同步发布，任选其一下载（无需本地构建）：
+当前可下载版本 **v3.0.3**，三平台同步发布，任选其一下载（无需本地构建）：
 
-- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
-- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
-- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.2/coding_island_children_book_v3.0.2.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
+- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.3/coding_island_children_book_v3.0.3.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.3/coding_island_children_book_v3.0.3.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
+- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.3/coding_island_children_book_v3.0.3.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.3/coding_island_children_book_v3.0.3.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
+- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.3/coding_island_children_book_v3.0.3.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.3/coding_island_children_book_v3.0.3.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
 
 > 附件文件名为 `coding_island_children_book_<版本号>.pdf/.epub`；新版本发布后请到对应平台的 Releases 页面获取链接。三个平台同步发布，若某个平台的链接暂不可用，可改用其他平台。
 
@@ -148,11 +148,11 @@ coding_island_children_book/
 └── README.md   # 本书介绍与导航
 ```
 
-`配图/` 共 **79 张**图片：**真实截图 17 张**（软件界面、终端与程序运行窗口）、**原创绘制 50 张**（概念示意图、流程图与封面插画）、**AI 生成 12 张**（经作者筛选与重绘调整，正文对应图注已标注「AI 生成插图」）。其中 4 张为备用素材，未用于正文。
+`配图/` 共 **79 张**图片：**真实截图 17 张**（软件界面、终端与程序运行窗口）、**原创绘制 50 张**（概念示意图、流程图与封面插画）、**AI 生成 12 张**（经作者筛选与重绘调整，正文对应图注已标注"AI 生成插图"）。其中 4 张为备用素材，未用于正文。
 
 ## 讲次与配套代码对照
 
-正文每讲标题下都有「配套文件」一行，与本表一致。找不到文件时，按讲次查这里。第 39 讲是毕业设计，任务在纸上完成，不提供配套代码。
+正文每讲标题下都有"配套文件"一行，与本表一致。找不到文件时，按讲次查这里。第 39 讲是毕业设计，任务在纸上完成，不提供配套代码。
 
 | 讲次 | 配套代码 |
 | --- | --- |
@@ -244,9 +244,11 @@ python tools/build_pdf.py     # 生成 PDF
 python tools/build_epub.py    # 生成 EPUB
 ```
 
+标题、正文与代码使用的思源黑体、思源宋体、Ubuntu Mono 子集已放在 `fonts/`，构建时直接读取，无需联网或额外安装；字体许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。需要重新生成字体子集时运行 `python tools/build_fonts.py`。
+
 Windows 本地未安装 Chromium 时会自动回退到系统 Microsoft Edge。
 
-输出 `release/` 下的 PDF 与 EPUB（`代码岛小学生零基础编程.pdf` / `代码岛小学生零基础编程.epub`）；`release/` 已列入 `.gitignore`，通过 Release 附件分发。不想本地构建的读者，可直接到本页顶部「📥 下载成品」获取。
+输出 `release/` 下的 PDF 与 EPUB（`代码岛小学生零基础编程.pdf` / `代码岛小学生零基础编程.epub`）；`release/` 已列入 `.gitignore`，通过 Release 附件分发。不想本地构建的读者，可直接到本页顶部"📥 下载成品"获取。
 
 代码冒烟测试：
 

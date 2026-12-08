@@ -37,7 +37,33 @@ TMP = Path(tempfile.gettempdir()) / "coding_island_book_build"
 TMP.mkdir(parents=True, exist_ok=True)
 RELEASE_IMG = ROOT / "release" / "images"
 FINAL = ROOT / "release" / "代码岛小学生零基础编程.pdf"
+FONT_DIR = ROOT / "fonts"
 FINAL.parent.mkdir(parents=True, exist_ok=True)
+
+# 随仓库分发的字体子集：标题用思源黑体，正文用思源宋体，代码用 Ubuntu Mono。
+# 用 TrueType 轮廓（TTF），Chromium 打印时会以 Type0 内嵌，文字可搜索；
+# CFF 轮廓的 OTF 会被转成 Type3，搜索/复制会出问题。
+FONT_FACES = [
+    ("Book Serif", 400, "NotoSerifSC-Regular.ttf"),
+    ("Book Serif", 700, "NotoSerifSC-Bold.ttf"),
+    ("Book Sans", 400, "NotoSansSC-Regular.ttf"),
+    ("Book Sans", 700, "NotoSansSC-Bold.ttf"),
+    ("Book Mono", 400, "UbuntuMono-Regular.ttf"),
+    ("Book Mono", 700, "UbuntuMono-Bold.ttf"),
+]
+
+
+def font_face_css() -> str:
+    out = []
+    for family, weight, filename in FONT_FACES:
+        uri = (FONT_DIR / filename).as_uri()
+        out.append(
+            '@font-face{font-family:"%s";src:url("%s") format("truetype");'
+            "font-weight:%d;font-style:normal;font-display:block;}"
+            % (family, uri, weight)
+        )
+    return "\n".join(out)
+
 
 # 图片压缩参数：正文截图多为 1920px，保持原分辨率（在 180mm 页面上仍 >300dpi）；
 # 仅把超过 2000px 的封面/封底等比缩小，再用 JPEG 有损编码压缩体积。
@@ -170,7 +196,7 @@ CSS = r"""
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #FFFFFF; }
 body {
-  font-family: "WenQuanYi Zen Hei", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-family: "Book Serif", "Noto Serif SC", "Songti SC", serif;
   font-size: 10.5pt;
   line-height: 1.85;
   color: #2A3B42;
@@ -185,6 +211,13 @@ ul, ol { margin: 4pt 0 9pt; padding-left: 2em; }
 li { margin: 2pt 0; }
 strong { color: #173F4A; }
 em { color: #2A3B42; }
+
+/* 标题统一用思源黑体 */
+h1, h2, h3, h4,
+.tp-title, .tp-subtitle, .tp-kicker,
+.toc-title, .toc-group, .part, .badge, .answer-label, th {
+  font-family: "Book Sans", "Noto Sans SC", sans-serif;
+}
 
 /* 标题页 */
 .titlepage {
@@ -207,14 +240,40 @@ em { color: #2A3B42; }
 .tp-title { font-size: 58pt; line-height: 1.15; color: #1B4A55; margin: 8pt 0 0; letter-spacing: .06em; }
 .tp-subtitle { font-size: 25pt; font-weight: 700; color: #E56B4A; margin-top: 4pt; }
 .tp-rule { width: 62mm; height: 4.5pt; background: #FFD84D; border-radius: 3pt; margin: 14pt auto; }
-.tp-desc { font-size: 11.5pt; color: #3A4F57; margin: 0 0 10mm; }
+.tp-desc { font-size: 11.5pt; color: #3A4F57; margin: 0 0 10mm; text-align: center; }
 .tp-dots { display: flex; justify-content: center; gap: 5mm; margin: 8mm 0 10mm; }
 .tp-dots span { width: 4.2mm; height: 4.2mm; border-radius: 50%; display: inline-block; }
 .tp-author { font-size: 15pt; font-weight: 700; color: #1B4A55; }
 .tp-license { font-size: 8.5pt; color: #7C8A8E; margin-top: 5mm; }
 
+/* 编著信息页 */
+.credits-page {
+  height: 196mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  page-break-before: always;
+  break-before: page;
+}
+.credits-page h1 {
+  font-size: 24pt;
+  color: #1B4A55;
+  letter-spacing: .12em;
+  margin: 0 0 16pt;
+}
+.credits-page p {
+  font-size: 12pt;
+  line-height: 2.15;
+  color: #2A3B42;
+  margin: 0 0 6pt;
+  text-align: center;
+}
+.credits-page strong { color: #D9633F; }
+
 /* 目录 */
-.toc { }
+.toc { page-break-before: always; break-before: page; }
 .toc-title { font-size: 30pt; color: #1B4A55; margin: 0 0 4pt; letter-spacing: .1em; }
 .toc-rule { width: 34mm; height: 4pt; background: #E56B4A; border-radius: 2pt; margin: 0 0 14pt; }
 .toc-group {
@@ -275,6 +334,10 @@ h3 {
 }
 h4 { font-size: 11pt; color: #1B4A55; margin: 10pt 0 5pt; }
 
+/* 序：正文首行缩进两字，末尾署名右对齐 */
+#front-xu p { text-indent: 2em; }
+#front-xu p:last-child { text-align: right; text-indent: 0; }
+
 /* 提示框 */
 blockquote {
   margin: 8pt 0 12pt;
@@ -307,7 +370,7 @@ blockquote p:last-child { margin-bottom: 0; }
 
 /* 代码 */
 code {
-  font-family: "Consolas", "DejaVu Sans Mono", "WenQuanYi Zen Hei", "Microsoft YaHei", monospace;
+  font-family: "Book Mono", "Ubuntu Mono", "Book Sans", "Noto Sans SC", monospace;
   font-size: 9.2pt;
   background: #FFF1C9;
   color: #B34A2C;
@@ -316,7 +379,7 @@ code {
   overflow-wrap: anywhere;
 }
 pre {
-  font-family: "Consolas", "DejaVu Sans Mono", "WenQuanYi Zen Hei", "Microsoft YaHei", monospace;
+  font-family: "Book Mono", "Ubuntu Mono", "Book Sans", "Noto Sans SC", monospace;
   font-size: 9pt;
   line-height: 1.55;
   color: #33505A;
@@ -404,7 +467,7 @@ figure.book-fig.pair img { max-width: 75%; }
 """
 
 HEADER = """
-<div style="width:100%; padding:0 17mm; font-family:'WenQuanYi Zen Hei','Microsoft YaHei',sans-serif; font-size:7.5pt; color:#B7AA93; display:flex; justify-content:space-between;">
+<div style="width:100%; padding:0 17mm; font-family:'Book Sans','Noto Sans SC',sans-serif; font-size:7.5pt; color:#B7AA93; display:flex; justify-content:space-between;">
   <span>代码岛小学生零基础编程</span><span>凤城老人 著</span>
 </div>
 """
@@ -426,7 +489,9 @@ def collect():
         fs = glob.glob(str(ROOT / "docs" / ("附录%s*.md" % letter)))
         if fs:
             apps.append((letter, Path(fs[0])))
-    return Path(ROOT / "docs" / "前言 写给准备登岛的你.md"), lessons, apps
+    return (Path(ROOT / "docs" / "前言 写给准备登岛的你.md"), lessons, apps,
+            Path(ROOT / "docs" / "编著信息.md"),
+            Path(ROOT / "docs" / "序 为什么会有这本书.md"))
 
 
 def parse_file(path, kind):
@@ -443,7 +508,15 @@ def parse_file(path, kind):
             break
     body_md = "\n".join(lines[:h1_index] + lines[h1_index + 1:])
 
-    if h1.startswith("前言"):
+    if h1.startswith("编著信息"):
+        badge, title = "本书信息", "编著信息"
+        key = "front-credits"
+        kind2 = "credits"
+    elif h1 == "序" or h1.startswith("序 "):
+        badge, title = "序", (h1[1:].strip() or "序")
+        key = "front-xu"
+        kind2 = "xu"
+    elif h1.startswith("前言"):
         badge, title = "前言", h1[2:].strip()
         key = "preface"
         kind2 = "preface"
@@ -551,8 +624,16 @@ def md_to_html(md_text):
 
 
 def build_sections():
-    preface_path, lessons, apps = collect()
+    preface_path, lessons, apps, credits_path, xu_path = collect()
     sections = []
+    if credits_path.exists():
+        sec = parse_file(credits_path, "credits")
+        sec["part"] = ""
+        sections.append(sec)
+    if xu_path.exists():
+        sec = parse_file(xu_path, "xu")
+        sec["part"] = "写在前面"
+        sections.append(sec)
     pre = parse_file(preface_path, "preface")
     pre["part"] = "写在前面"
     sections.append(pre)
@@ -581,14 +662,22 @@ def build_sections():
 
 def toc_html(sections, page_map):
     out = ['<section class="toc"><h1 class="toc-title">目录</h1><div class="toc-rule"></div>']
+    # 正文从"前言"开始重新计为第 1 页
+    body_start = page_map.get("preface", 0) if page_map else 0
 
-    def item(sec):
-        page = str(page_map.get(sec["key"], 0) + 1) if page_map else "000"
+    def link(sec, page):
         return ('<a class="toc-item" href="#%s"><span class="toc-text">%s</span>'
                 '<span class="toc-dots"></span><span class="toc-page">%s</span></a>'
                 % (sec["key"], htmlmod.escape(sec["toc_title"]), page))
 
-    out.append(item(sections[0]))
+    def item(sec):
+        page = (str(page_map.get(sec["key"], 0) - body_start + 1)
+                if page_map else "000")
+        return link(sec, page)
+
+    for s in sections:
+        if s["kind"] == "preface":
+            out.append(item(s))
     lessons = [s for s in sections if s["kind"] == "lesson"]
     apps = [s for s in sections if s["kind"] == "appendix"]
     for label, rng in PARTS:
@@ -607,7 +696,8 @@ def toc_html(sections, page_map):
 
 
 def chapter_html(sec):
-    badge_cls = "badge mint" if sec["kind"] in ("preface", "appendix", "answers") else "badge"
+    badge_cls = ("badge mint" if sec["kind"] in
+                 ("preface", "appendix", "answers", "xu", "credits") else "badge")
     return (
         '<section class="chapter" id="%s">'
         '<header class="chapter-head">'
@@ -617,6 +707,11 @@ def chapter_html(sec):
         "</header>%s</section>"
     ) % (sec["key"], htmlmod.escape(sec["part"]), badge_cls,
          htmlmod.escape(sec["badge"]), htmlmod.escape(sec["title"]), sec["html"])
+
+
+def credits_html(sec):
+    return ('<section class="credits-page" id="%s"><h1>%s</h1>%s</section>'
+            % (sec["key"], htmlmod.escape(sec["title"]), sec["html"]))
 
 
 def titlepage_html():
@@ -637,14 +732,19 @@ def titlepage_html():
 
 
 def build_html(sections, page_map):
+    front = [s for s in sections if s["kind"] in ("credits", "xu")]
+    rest = [s for s in sections if s["kind"] not in ("credits", "xu")]
     parts = [
         "<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>",
         "<title>代码岛小学生零基础编程</title>",
-        "<style>%s\n%s</style></head><body>" % (CSS, PYG_CSS),
+        "<style>%s\n%s\n%s</style></head><body>" % (font_face_css(), CSS, PYG_CSS),
         titlepage_html(),
-        toc_html(sections, page_map),
     ]
-    for sec in sections:
+    for sec in front:
+        parts.append(credits_html(sec) if sec["kind"] == "credits"
+                     else chapter_html(sec))
+    parts.append(toc_html(sections, page_map))
+    for sec in rest:
         parts.append(chapter_html(sec))
     parts.append("</body></html>")
     return "\n".join(parts)
@@ -716,7 +816,10 @@ def section_pages(pdf_path, expected):
                     if span.get("size", 0) >= 20 and span.get("text", "").strip():
                         big.append(span["text"].strip())
         if big:
-            found.append((i + 1, "".join(big)[:60]))
+            text = "".join(big)
+            if text.strip() == "目录":  # 目录页不参与章节起始页映射
+                continue
+            found.append((i + 1, text[:60]))
     print("big pages:", len(found), "expected:", expected)
     for p, t in found[:8]:
         print("  page", p, t)
@@ -727,16 +830,47 @@ def section_pages(pdf_path, expected):
     return {i: p for i, (p, _) in enumerate(found)}
 
 
-def stamp_page_numbers(doc):
+def to_roman(n):
+    # 用小写罗马数字，避免大写的 I 在无衬线字体里被误看成数字 1
+    vals = [(1000, "m"), (900, "cm"), (500, "d"), (400, "cd"),
+            (100, "c"), (90, "xc"), (50, "l"), (40, "xl"),
+            (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i")]
+    out = ""
+    for value, symbol in vals:
+        while n >= value:
+            out += symbol
+            n -= value
+    return out
+
+
+def find_body_page(pdf_path, needle):
+    """在正文 PDF 中查找第一处包含指定文字的身体页码（1 起）。"""
+    doc = pymupdf.open(pdf_path)
+    page_no = 1
+    for i, page in enumerate(doc):
+        if needle in page.get_text():
+            page_no = i + 1
+            break
+    doc.close()
+    return page_no
+
+
+def stamp_page_numbers(doc, body_start, roman_start):
     for i in range(1, doc.page_count - 1):
         page = doc[i]
         w, h = page.rect.width, page.rect.height
         if w > h:
             # 横向的毕业证书页不盖页码
             continue
+        if i < roman_start:
+            # 封面、扉页、编著信息页不标页码
+            continue
+        if i < body_start:
+            txt = to_roman(i - roman_start + 1)   # 序与目录：i、ii、iii……
+        else:
+            txt = str(i - body_start + 1)  # 正文：从 1 开始
         cx, cy, r = w - 48 - 9.5, h - 32, 9.5
         page.draw_circle((cx, cy), r, color=None, fill=(0.898, 0.42, 0.29), width=0)
-        txt = str(i + 1)
         tw = pymupdf.get_text_length(txt, fontname="hebo", fontsize=8.2)
         page.insert_text((cx - tw / 2, cy + 2.9), txt, fontname="hebo",
                          fontsize=8.2, color=(1, 1, 1))
@@ -807,7 +941,9 @@ def main():
     compress_images()
     print("compressed images:", len(IMAGE_MAP), "->", RELEASE_IMG)
     sections = build_sections()
-    print("sections:", len(sections))
+    # 编著信息页没有大标题、不参与章节起始页映射
+    page_sections = [s for s in sections if s["kind"] != "credits"]
+    print("sections:", len(sections), "| page sections:", len(page_sections))
     usable_bottom = 630.0
     fig_caps = {}
     final_body = None
@@ -821,9 +957,9 @@ def main():
             pdf_path = TMP / ("body_%d_%d.pdf" % (outer + 1, attempt + 1))
             print("render", outer + 1, "-", attempt + 1)
             render_pdf(html_text, pdf_path, fig_caps)
-            pages = section_pages(pdf_path, len(sections))
+            pages = section_pages(pdf_path, len(page_sections))
             chapter_starts = set(pages.values())
-            new_map = {s["key"]: pages[i] for i, s in enumerate(sections)}
+            new_map = {s["key"]: pages[i] for i, s in enumerate(page_sections)}
             if page_map == new_map:
                 body_pdf = pdf_path
                 break
@@ -872,7 +1008,7 @@ def main():
     back_page = out.new_page(width=pw, height=ph)
     back_page.insert_image(pymupdf.Rect(0, 0, pw, ph), stream=_pymupdf_image_bytes(BACK))
 
-    stamp_page_numbers(out)
+    stamp_page_numbers(out, page_map["preface"], page_map["front-xu"])
     out.set_metadata({
         "title": "代码岛小学生零基础编程",
         "author": "凤城老人",
@@ -881,9 +1017,13 @@ def main():
         "creator": "代码岛排版",
     })
 
-    book = [[1, "封面", 1], [1, "目录", 3]]
-    preface = sections[0]
-    book.append([1, "前言", page_map[preface["key"]] + 1])
+    book = [[1, "封面", 1]]
+    credits_page = find_body_page(final_body, "编著信息")
+    toc_page = find_body_page(final_body, "目录")
+    book.append([1, "编著信息", credits_page + 1])
+    book.append([1, "序", page_map["front-xu"] + 1])
+    book.append([1, "目录", toc_page + 1])
+    book.append([1, "前言", page_map["preface"] + 1])
     lessons = [s for s in sections if s["kind"] == "lesson"]
     apps = [s for s in sections if s["kind"] == "appendix"]
     for label, rng in PARTS:

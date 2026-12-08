@@ -29,3 +29,6 @@ bookbuild/
 *.tmp
 *.bak
 ~$*
+
+# 字体生成时的官方源文件（约 42 MB，不提交；用 tools/build_fonts.py 重新下载）
+fonts/.sources/

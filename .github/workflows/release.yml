@@ -49,6 +49,11 @@ jobs:
         # 避免带着跑不起来的代码发布。依赖已随 requirements.txt 安装完成。
         run: python -m unittest discover -s tests -v
 
+      - name: Regenerate font subsets
+        # 书稿修改后可能新增汉字；按当前书稿重新生成字体子集，
+        # 避免 PDF/EPUB 里出现缺字。脚本会下载官方源字体并校验 SHA-256。
+        run: python tools/build_fonts.py
+
       - name: Build PDF
         run: python tools/build_pdf.py
 

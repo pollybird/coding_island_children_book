@@ -1,6 +1,6 @@
 # 参与贡献
 
-谢谢你对《代码岛：小学生零基础编程》的关注。这是一本面向 8—12 岁零基础读者的 Python 入门书，书稿、示例代码与插图都在本仓库中维护，并同步发布到 GitHub、Gitee、GitCode 三个平台。
+谢谢你对《代码岛：小学生零基础Python编程》的关注。这是一本面向 8—12 岁零基础读者的 Python 入门书，书稿、示例代码与插图都在本仓库中维护，并同步发布到 GitHub、Gitee、GitCode 三个平台。
 
 你可以通过以下方式参与：
 
@@ -60,7 +60,7 @@ python tools/build_pdf.py     # 生成 PDF
 python tools/build_epub.py    # 生成 EPUB
 ```
 
-输出到 `release/代码岛小学生零基础编程.pdf`。Windows 本地未安装 Chromium 时会自动回退到系统 Microsoft Edge。请勿将生成的 PDF 提交到仓库。
+输出到 `release/代码岛小学生零基础Python编程.pdf`。Windows 本地未安装 Chromium 时会自动回退到系统 Microsoft Edge。请勿将生成的 PDF 提交到仓库。
 
 ## 更新日志
 

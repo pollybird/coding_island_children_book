@@ -1,4 +1,4 @@
-"""生成《代码岛小学生零基础编程》EPUB 电子书。
+"""生成《代码岛：小学生零基础Python编程》EPUB 电子书。
 
 复用 tools/build_pdf.py 里的章节收集与 Markdown→HTML 逻辑，把每一章打包成
 EPUB 的一个 XHTML 文档，并把正文中引用到的配图一并嵌入（相对路径引用）。
@@ -10,7 +10,7 @@ EPUB 的一个 XHTML 文档，并把正文中引用到的配图一并嵌入（�
     .venv/bin/pip install ebooklib -i https://mirrors.aliyun.com/pypi/simple/
 
 输出：
-    release/代码岛小学生零基础编程.epub
+    release/代码岛小学生零基础Python编程.epub
 """
 
 import html as htmlmod
@@ -27,7 +27,7 @@ from ebooklib import epub  # noqa: E402
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-FINAL = bb.ROOT / "release" / "代码岛小学生零基础编程.epub"
+FINAL = bb.ROOT / "release" / "代码岛小学生零基础Python编程.epub"
 FINAL.parent.mkdir(parents=True, exist_ok=True)
 
 # 正文配图在 HTML 里是压缩后的 file:// 绝对路径（JPEG/PNG），EPUB 里改成相对路径 images/<文件名>
@@ -170,7 +170,7 @@ def main():
 
     book = epub.EpubBook()
     book.set_identifier("coding-island-children-book")
-    book.set_title("代码岛：小学生零基础编程")
+    book.set_title("代码岛：小学生零基础Python编程")
     book.set_language("zh-CN")
     book.add_author("凤城老人")
     book.add_metadata("DC", "description", "写给 8—12 岁的 Python 零基础教程")

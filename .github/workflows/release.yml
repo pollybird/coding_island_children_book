@@ -73,8 +73,8 @@ jobs:
         # 本地产物为中文书名；GitHub Release 附件名含非 ASCII 会被回退为 "default"，
         # 故上传前复制为版本化 ASCII 文件名，与历史版本（v1/v2）命名一致。
         run: |
-          cp "release/代码岛小学生零基础编程.pdf" "release/coding_island_children_book_${TAG}.pdf"
-          cp "release/代码岛小学生零基础编程.epub" "release/coding_island_children_book_${TAG}.epub"
+          cp "release/代码岛小学生零基础Python编程.pdf" "release/coding_island_children_book_${TAG}.pdf"
+          cp "release/代码岛小学生零基础Python编程.epub" "release/coding_island_children_book_${TAG}.epub"
           ls -lh release/coding_island_children_book_*
 
       - name: Upload artifacts to Release

@@ -1,4 +1,4 @@
-"""生成《代码岛小学生零基础编程》彩色 PDF。
+"""生成《代码岛：小学生零基础Python编程》彩色 PDF。
 
 用法：
     python tools/build_pdf.py
@@ -10,7 +10,7 @@
     python -m playwright install chromium
 Windows 本地未安装 Chromium 时，会自动回退到系统 Microsoft Edge。
 输出：
-    release/代码岛小学生零基础编程.pdf
+    release/代码岛小学生零基础Python编程.pdf
 """
 
 import glob
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TMP = Path(tempfile.gettempdir()) / "coding_island_book_build"
 TMP.mkdir(parents=True, exist_ok=True)
 RELEASE_IMG = ROOT / "release" / "images"
-FINAL = ROOT / "release" / "代码岛小学生零基础编程.pdf"
+FINAL = ROOT / "release" / "代码岛小学生零基础Python编程.pdf"
 FONT_DIR = ROOT / "fonts"
 FINAL.parent.mkdir(parents=True, exist_ok=True)
 
@@ -468,7 +468,7 @@ figure.book-fig.pair img { max-width: 75%; }
 
 HEADER = """
 <div style="width:100%; padding:0 17mm; font-family:'Book Sans','Noto Sans SC',sans-serif; font-size:7.5pt; color:#B7AA93; display:flex; justify-content:space-between;">
-  <span>代码岛小学生零基础编程</span><span>凤城老人 著</span>
+  <span>代码岛：小学生零基础Python编程</span><span>凤城老人 著</span>
 </div>
 """
 
@@ -721,7 +721,7 @@ def titlepage_html():
         '<section class="titlepage"><div class="tp-card">'
         '<div class="tp-kicker">写给 8—12 岁</div>'
         '<div class="tp-title">代码岛</div>'
-        '<div class="tp-subtitle">小学生零基础编程</div>'
+        '<div class="tp-subtitle">小学生零基础Python编程</div>'
         '<div class="tp-rule"></div>'
         '<p class="tp-desc">从第一行代码，到自己的毕业小游戏</p>'
         '<div class="tp-dots">%s</div>'
@@ -736,7 +736,7 @@ def build_html(sections, page_map):
     rest = [s for s in sections if s["kind"] not in ("credits", "xu")]
     parts = [
         "<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'>",
-        "<title>代码岛小学生零基础编程</title>",
+        "<title>代码岛：小学生零基础Python编程</title>",
         "<style>%s\n%s\n%s</style></head><body>" % (font_face_css(), CSS, PYG_CSS),
         titlepage_html(),
     ]
@@ -1010,7 +1010,7 @@ def main():
 
     stamp_page_numbers(out, page_map["preface"], page_map["front-xu"])
     out.set_metadata({
-        "title": "代码岛小学生零基础编程",
+        "title": "代码岛：小学生零基础Python编程",
         "author": "凤城老人",
         "subject": "写给 8—12 岁的 Python 零基础教程",
         "keywords": "Python, 少儿编程, 代码岛, 零基础",

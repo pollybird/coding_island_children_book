@@ -466,15 +466,13 @@ figure.book-fig.map-fig img { max-width: 75%; }
 figure.book-fig.pair img { max-width: 75%; }
 """
 
-HEADER = """
-<div style="width:100%; padding:0 17mm; font-family:'Book Sans','Noto Sans SC',sans-serif; font-size:7.5pt; color:#B7AA93; display:flex; justify-content:space-between;">
-  <span>代码岛：小学生零基础Python编程</span><span>凤城老人 著</span>
-</div>
-"""
-
-FOOTER = """
-<div style="width:100%; padding:0 17mm; font-size:1px;"></div>
-"""
+# 页眉：Chromium 的页眉模板读不到 @font-face，中文和空格会回退到系统字体。
+# 因此关闭原生页眉，改为在页面生成后用 PyMuPDF 按随书字体绘制。
+HEADER_LEFT = "代码岛：小学生零基础Python编程"
+HEADER_RIGHT = "凤城老人 著"
+HEADER_SIZE = 7.5
+HEADER_COLOR = (0.717, 0.667, 0.576)  # #B7AA93
+HEADER_BASELINE = 23.2
 
 
 def collect():
@@ -795,9 +793,6 @@ def render_pdf(html_text, out_pdf, fig_caps=None):
             height="%dmm" % PAGE_H_MM,
             margin=MARGIN,
             print_background=True,
-            display_header_footer=True,
-            header_template=HEADER,
-            footer_template=FOOTER,
         )
         browser.close()
 
@@ -853,6 +848,24 @@ def find_body_page(pdf_path, needle):
             break
     doc.close()
     return page_no
+
+
+def stamp_headers(doc, start, end):
+    """用随书黑体绘制页眉，避免 Chromium 页眉模板回退到系统字体。"""
+    fontfile = str(FONT_DIR / "NotoSansSC-Regular.ttf")
+    font = pymupdf.Font(fontfile=fontfile)
+    left = 17 * PT_PER_MM
+    for i in range(start, end):
+        page = doc[i]
+        if page.rect.width > page.rect.height:
+            continue
+        page.insert_text((left, HEADER_BASELINE), HEADER_LEFT,
+                         fontname="BookHdr", fontfile=fontfile,
+                         fontsize=HEADER_SIZE, color=HEADER_COLOR)
+        tw = font.text_length(HEADER_RIGHT, fontsize=HEADER_SIZE)
+        page.insert_text((page.rect.width - left - tw, HEADER_BASELINE),
+                         HEADER_RIGHT, fontname="BookHdr", fontfile=fontfile,
+                         fontsize=HEADER_SIZE, color=HEADER_COLOR)
 
 
 def stamp_page_numbers(doc, body_start, roman_start):
@@ -1008,6 +1021,7 @@ def main():
     back_page = out.new_page(width=pw, height=ph)
     back_page.insert_image(pymupdf.Rect(0, 0, pw, ph), stream=_pymupdf_image_bytes(BACK))
 
+    stamp_headers(out, 1, 1 + body.page_count)
     stamp_page_numbers(out, page_map["preface"], page_map["front-xu"])
     out.set_metadata({
         "title": "代码岛：小学生零基础Python编程",

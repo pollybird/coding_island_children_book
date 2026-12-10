@@ -10,11 +10,11 @@
 
 ## 📥 下载成品
 
-当前可下载版本 **v3.0.5**，三平台同步发布，任选其一下载（无需本地构建）：
+当前可下载版本 **v3.0.6**，三平台同步发布，任选其一下载（无需本地构建）：
 
-- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.5/coding_island_children_book_v3.0.5.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.5/coding_island_children_book_v3.0.5.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
-- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.5/coding_island_children_book_v3.0.5.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.5/coding_island_children_book_v3.0.5.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
-- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.5/coding_island_children_book_v3.0.5.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.5/coding_island_children_book_v3.0.5.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
+- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.6/coding_island_children_book_v3.0.6.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.6/coding_island_children_book_v3.0.6.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
+- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.6/coding_island_children_book_v3.0.6.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.6/coding_island_children_book_v3.0.6.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
+- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.6/coding_island_children_book_v3.0.6.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.6/coding_island_children_book_v3.0.6.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
 
 > 附件文件名为 `coding_island_children_book_<版本号>.pdf/.epub`；新版本发布后请到对应平台的 Releases 页面获取链接。三个平台同步发布，若某个平台的链接暂不可用，可改用其他平台。
 

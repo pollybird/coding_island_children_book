@@ -40,3 +40,9 @@ lst = list(t)
 lst.append(4)
 t2 = tuple(lst)
 print(t2)
+
+print("=== 8. 锁的是位置，不是车厢里的东西 ===")
+box = ([1, 2], "苹果")
+box[0].append(3)
+print(box)                      # ([1, 2, 3], '苹果')
+# box[0] = [9]                  # 取消注释会报 TypeError：位置被锁住

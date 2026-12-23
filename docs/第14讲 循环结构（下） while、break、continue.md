@@ -241,7 +241,7 @@ print(f"偷偷告诉你，答案是 {secret}。")
 
 **为什么这里不用 `for`？** 因为猜之前，谁也不知道要猜几次。`for` 需要提前写死次数，`while` 不需要。
 
-**升级挑战：只给 7 次机会。** 把 `while True` 改成 `while tries < 7:`，循环结束后再判断一次 `guess == secret`，决定"赢"还是"次数用完"。注意：循环前要先写一句 `guess = 0`，否则第一次检查 `guess != secret` 时，`guess` 还不存在。
+**升级挑战：只给 7 次机会。** 把 `while True` 改成 `while tries < 7:`，循环结束后再判断一次 `guess == secret`，决定"赢"还是"次数用完"。循环至少会跑一次，结束后 `guess` 里留着最后一次猜的数，可以直接拿来和 `secret` 比较。
 
 ## 🎨 turtle 时间：会画圈的小龟
 

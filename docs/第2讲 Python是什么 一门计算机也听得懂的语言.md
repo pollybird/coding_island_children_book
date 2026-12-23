@@ -94,7 +94,7 @@ Guido 造 Python 的时候，是有明确目标的。他把三件事做到极致
 print("Hello")
 ```
 
-```python
+```cpp
 # C++
 #include <iostream>
 int main() {
@@ -103,7 +103,7 @@ int main() {
 }
 ```
 
-```python
+```java
 # Java
 public class Hello {
     public static void main(String[] args) {
@@ -112,7 +112,7 @@ public class Hello {
 }
 ```
 
-```python
+```javascript
 # JavaScript
 console.log("Hello");
 ```

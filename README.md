@@ -1,6 +1,6 @@
 # 代码岛：小学生零基础Python编程
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.zh) [![License: BSD 2-Clause](https://img.shields.io/badge/License-BSD%202--Clause-blue.svg)](LICENSE-CODE)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.zh) [![License: BSD 2-Clause](https://img.shields.io/badge/License-BSD%202--Clause-blue.svg)](code/LICENSE)
 
 一本面向 **8—12 岁零基础小学生**的 Python 编程冒险书。孩子将从第 0 讲领工具开始，一路闯过代码岛的 40 个关卡，从第一行 `print()` 出发，逐步学会分支、循环、函数、数据结构、类与异常处理，每过一关收获一枚徽章，最终完成一个真正能玩的 pygame 小游戏。
 
@@ -140,13 +140,12 @@
 ```text
 coding_island_children_book/
 ├── docs/       # 前言、第 0—40 讲正文、5 个附录与参考答案
-├── code/       # 各讲配套 Python 示例、练习与项目代码
+├── code/       # 各讲配套 Python 示例、练习与项目代码（code/LICENSE：BSD 2-Clause 全文）
 ├── 配图/       # 封面、概念示意图、流程图、运行截图与徽章素材
 ├── tools/      # PDF 构建脚本
 ├── tests/      # code/ 演示脚本冒烟测试
 ├── requirements.txt # 构建与测试依赖
 ├── LICENSE     # 书籍内容许可：CC BY 4.0 全文
-├── LICENSE-CODE # 程序代码许可：BSD 2-Clause 全文
 └── README.md   # 本书介绍与导航
 ```
 
@@ -290,4 +289,4 @@ python tests/test_demo_smoke.py
 
 适用范围：`code/`、`tools/`、`tests/`、`.github/` 等目录下的源代码。
 
-采用 [BSD 2-Clause 简化许可协议](https://opensource.org/license/bsd-2-clause) 授权：允许自由使用、修改、再分发（含商业用途），但须保留版权声明与免责声明。完整文本见 [`LICENSE-CODE`](LICENSE-CODE)。
+采用 [BSD 2-Clause 简化许可协议](https://opensource.org/license/bsd-2-clause) 授权：允许自由使用、修改、再分发（含商业用途），但须保留版权声明与免责声明。完整文本见 [`code/LICENSE`](code/LICENSE)。

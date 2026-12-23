@@ -10,6 +10,7 @@
 - 第7讲："`if` 括号里要放的东西"改为"`if` 后面要放的东西"。
 - 第30讲：两处关闭窗口说明补充"Windows 在右上角，macOS 在左上角"。
 - 第2讲：C++、Java、JavaScript 对比代码块的围栏语言由 `python` 改为各自对应的语言，恢复正确高亮。
+- 许可：`LICENSE` 仅保留 CC BY 4.0 法律原文（许可范围说明见 README），程序代码的 BSD 2-Clause 全文移至 `code/LICENSE`，修复 GitHub/GitCode 授权识别显示为 Other 的问题。
 
 ## [3.0.8] - 2026-12-15
 

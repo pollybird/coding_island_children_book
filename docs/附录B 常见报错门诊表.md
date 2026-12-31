@@ -79,7 +79,7 @@ ZeroDivisionError: division by zero
 
 | 报错原文 | 人话翻译 | 常见现场 | 药方 |
 | --- | --- | --- | --- |
-| `FileNotFoundError: [Errno 2] No such file or directory: '小球.png'` | 文件没找到 | 图片路径写错，或不在运行目录 | 检查文件名、路径和运行目录 |
+| `FileNotFoundError: No file '小球.png' found in working directory '...'` | 文件没找到（pygame 版报错） | 图片路径写错，或不在运行目录 | 检查文件名、路径和运行目录 |
 | `ModuleNotFoundError: No module named 'pygame'` | 没装 pygame | 新电脑直接 `import pygame` | 运行 `pip install pygame` |
 | `ModuleNotFoundError: No module named 'tkinter'` | 没装 tkinter | `turtle` 启动失败 | 重装 Python 时勾选 tcl/tk |
 | `AttributeError: 'pygame.rect.Rect' object has no attribute 'collide_rect'` | 方法名拼错 | `rect.collide_rect(other)` | 改成 `colliderect` |

@@ -10,11 +10,11 @@
 
 ## 📥 下载成品
 
-当前可下载版本 **v3.0.9**，三平台同步发布，任选其一下载（无需本地构建）：
+当前可下载版本 **v3.0.10**，三平台同步发布，任选其一下载（无需本地构建）：
 
-- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.9/coding_island_children_book_v3.0.9.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.9/coding_island_children_book_v3.0.9.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
-- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.9/coding_island_children_book_v3.0.9.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.9/coding_island_children_book_v3.0.9.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
-- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.9/coding_island_children_book_v3.0.9.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.9/coding_island_children_book_v3.0.9.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
+- **GitHub** — [📄 PDF](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.10/coding_island_children_book_v3.0.10.pdf) · [📖 EPUB](https://github.com/pollybird/coding_island_children_book/releases/download/v3.0.10/coding_island_children_book_v3.0.10.epub) · [全部版本](https://github.com/pollybird/coding_island_children_book/releases)
+- **Gitee** — [📄 PDF](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.10/coding_island_children_book_v3.0.10.pdf) · [📖 EPUB](https://gitee.com/pollybird/coding_island_children_book/releases/download/v3.0.10/coding_island_children_book_v3.0.10.epub) · [全部版本](https://gitee.com/pollybird/coding_island_children_book/releases)
+- **GitCode** — [📄 PDF](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.10/coding_island_children_book_v3.0.10.pdf) · [📖 EPUB](https://gitcode.com/pollybird/coding_island_children_book/releases/download/v3.0.10/coding_island_children_book_v3.0.10.epub) · [全部版本](https://gitcode.com/pollybird/coding_island_children_book/releases)
 
 > 附件文件名为 `coding_island_children_book_<版本号>.pdf/.epub`；新版本发布后请到对应平台的 Releases 页面获取链接。三个平台同步发布，若某个平台的链接暂不可用，可改用其他平台。
 
@@ -30,7 +30,7 @@
 
 全书共 **41 个讲次（第 0—40 讲）**，含练习总学习时长约 **44 小时**，分为 **5 大篇章**，另附 **5 个实用附录与一份参考答案**。内容不要求编程基础，从安装 Python、认识编辑器开始，以生活化比喻解释概念，用可运行的小程序和分层练习帮助读者建立编程思维。
 
-> 8—9 岁推荐路线：第 0—16 讲 + 第 18—34 讲（共 34 关），第 17、35—40 讲等大一点再补。
+> 8—9 岁推荐路线：第 0—16 讲 + 第 18—34 讲（共 34 讲，33 关），第 17、35—40 讲等大一点再补。
 
 学完本书，读者将能够：
 
@@ -45,7 +45,7 @@
 - **冒险式学习**：以代码岛关卡串联知识，每一讲都有清晰的阶段目标。
 - **一个比喻讲清一个概念**：变量是贴标签的盒子，函数是榨汁机，类是饼干模具，抽象知识也能看得见。
 - **先猜，再运行**：鼓励读者先预测结果，再亲手敲代码验证。
-- **报错也是课程**：通过“报错博物馆”和常见报错门诊表，建立不怕报错的调试习惯。
+- **报错也是课程**：通过"报错博物馆"和常见报错门诊表，建立不怕报错的调试习惯。
 - **练习分层**：基础、提升、挑战三档任务，并附参考答案。
 - **作品驱动**：穿插海龟绘图、猜数字、单词抽认卡、接苹果等作品，以毕业项目完成综合实践。
 - **陪学支持**：提供家长与老师陪学指南，强调提问和引导，而不是代替孩子完成任务。
@@ -65,6 +65,7 @@
 
 ### 前言与序章
 
+- [序：为什么会有这本书](docs/序%20为什么会有这本书.md)
 - [前言：写给准备登岛的你](docs/前言%20写给准备登岛的你.md)
 - [第 0 讲：欢迎来到代码岛](docs/第0讲%20欢迎来到代码岛.md)
 
@@ -261,7 +262,7 @@ python tests/test_demo_smoke.py
 
 - **学生**：每次完成一讲，先动手再对照答案；通过挑战后，在附录 E 的徽章墙上记录进度。
 - **家长**：帮助孩子搭好首次环境，之后多用问题引导，不必提前讲解所有概念。
-- **老师**：可将一讲拆为“目标—示例—练习—展示”四个环节，并按学生进度选做分层挑战。
+- **老师**：可将一讲拆为"目标—示例—练习—展示"四个环节，并按学生进度选做分层挑战。
 
 ## 参与改进
 
@@ -279,7 +280,7 @@ python tests/test_demo_smoke.py
 
 采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh) 授权。您可以自由地共享和改编本作品，包括用于商业用途，但必须：
 
-1. 给出适当署名，保留“代码岛小学生零基础Python编程 · 凤城老人”的作者信息；
+1. 给出适当署名，保留"代码岛小学生零基础Python编程 · 凤城老人"的作者信息；
 2. 提供指向 CC BY 4.0 协议的链接；
 3. 说明是否对原作品作了修改。
 

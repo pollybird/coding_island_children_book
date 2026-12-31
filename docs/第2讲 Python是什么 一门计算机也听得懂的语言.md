@@ -95,7 +95,7 @@ print("Hello")
 ```
 
 ```cpp
-# C++
+// C++
 #include <iostream>
 int main() {
     std::cout << "Hello";
@@ -104,7 +104,7 @@ int main() {
 ```
 
 ```java
-# Java
+// Java
 public class Hello {
     public static void main(String[] args) {
         System.out.println("Hello");
@@ -113,7 +113,7 @@ public class Hello {
 ```
 
 ```javascript
-# JavaScript
+// JavaScript
 console.log("Hello");
 ```
 
